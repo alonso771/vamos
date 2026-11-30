@@ -2,6 +2,37 @@
 
 Notes for continuing this work later (for you or for Claude).
 
+## 1.3.5 (2026-11-30): things that follow the finger, smoother motion – web app only
+User: "can you improve the animations of the app? eg, when I want to move up or down the box with the word meaning (in flash
+card studying), it doesn't move, only responds when I touch the screen. what I mean is that features that require sliding your
+finger actually don't do anything, just touching works". Cause: nothing listened to drags (taps only), and the back of a card
+was usually exactly as tall as its box (scrollHeight = clientHeight), so a slide had nothing to scroll.
+- app.js "things that follow the finger": one set of document touch listeners (touchmove non-passive) + mouse. The direction
+  is decided after 6 px; a drag the browser would use (up/down with more to scroll) stays native, the rest is taken over
+  (preventDefault on a cancelable touchmove). `rubber()` = the iPhone's stretch at an end. A click right after a drag is ignored.
+  - Flash cards: the card is a card now (`.fc-stage` > `#fc-card.fc-card.front|back` > `.fc-scroll`, which scrolls,
+    `touch-action: pan-y`). Front: tap the card / swipe up / Show answer / Space = `fcReveal` (turns over: `flip-out`, then
+    the back with `flip`). Back: sideways follows the finger (tilt, green "Remember" / red "Forgot" stamp and border via
+    `--p`); past 30 % of the width or a flick = `fcFling` (flies off, then `fcAnswer`), otherwise springs back. The buttons
+    and ←/→ fly it off too. Up/down: scrolls, stretches at the ends (also on a short card). `FC.busy` while it flies/turns
+    (a double tap counts once), `FC.anim` = 'enter' / 'flip' for the next render only. The days + Forgot / Remember panel
+    `.fc-foot` is under the card now (was fixed over it). The same card drawn again (star, dictionary loaded) keeps its scroll.
+    First two answers shown: toast "Tip: swipe the card → Remember, ← Forgot" (`vamos-swipe-tip`, done once swiped); toasts
+    are at the top during flash cards.
+  - Sheets: pull down (anywhere, when scrolled to the top) to close; the dimming (`.backdrop::before`, `--dim`) follows.
+    `closeSheet` lets the sheet slide away (`sheetLeave`: moved out of #sheet-root without ids/actions, removed after 300 ms;
+    `openSheet` removes it at once). Sheets open with a full slide up.
+  - Sentence result: has a grip; pull it down = `.peek` (only its head shows, the sentence and the answer are seen behind);
+    tap it or pull it up to bring it back.
+- Motion: tabs/session/summary come in (`viewIn`, `.view-in`; the sentence session only fades – no movement around the
+  answer field), the tab icon pops, the next sentence slides in, the progress bar grows, the summary ring fills
+  (`@property --pct`) and its rows come one by one, buttons give way under the finger. All off with Reduce Motion (`MOTION`).
+- Tests (Playwright, iPhone 14 Pro size, real touch events through CDP): front drag/spring back, swipe up, tap to turn,
+  stamp, spring back, stretch on a short card, swipe right/left answer, buttons (double tap once), long card scrolls natively
+  and keeps its scroll, sheet pull (small: stays, big: closes), backdrop tap, result peek/tap/pull up, next sentence, tab
+  motion, Chinese-first card, keyboard, summary, light theme, Reduce Motion. Not yet tried on the iPhone itself.
+- Version 1.3.5 in app.js; sw.js VERSION by hand (sha1 of the files).
+
 ## 1.3.4 (2026-11-26): flash cards come back after the days you choose – web app only
 User (with Juzi's PROGRESS/README for reference): "for the flashcards study, also add days counter before showing the card
 again. same as for sentences, suggest the next default number of days after a correct answer. for new cards start with 1,

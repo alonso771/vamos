@@ -121,7 +121,7 @@ body[data-view="session"], body[data-view="summary"] { background: var(--bg-sess
 .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; flex: none; margin-left: -8px; }
 .icon-btn svg { width: 26px; height: 26px; }
 .bar { flex: 1; height: 10px; border-radius: 6px; background: var(--track); overflow: hidden; }
-.bar i { display: block; height: 100%; border-radius: 6px; background: var(--green); transition: width .25s; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--green); transition: width .5s cubic-bezier(.3,.9,.3,1); }
 .count { color: var(--muted); font-size: 14px; font-weight: 600; min-width: 38px; text-align: right; }
 .s-body { flex: 1; overflow-y: auto; padding: 18px 20px 12px; min-height: 0; }
 .s-body h1 { font-size: 19px; line-height: 1.3; margin: 0 0 16px; color: #c3c1d0; font-weight: 600; }
@@ -140,6 +140,8 @@ body[data-view="session"], body[data-view="summary"] { background: var(--bg-sess
 .result { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 20px 20px 18px;
   transform: translateY(102%); transition: transform .22s ease-out; z-index: 3; }
 .result.show { transform: none; }
+.result.show.peek { transform: translate3d(0, calc(100% - 80px - var(--sb, 0px)), 0); box-shadow: 0 -10px 30px rgba(0,0,0,.45); }   /* 1.3.5: pulled down */
+.result.dragging { transition: none; }
 .result.ok { background: #12301f; } .result.bad { background: #3a1a1c; }
 .r-head { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 12px; }
 .result.ok .r-head { color: #6ae8ad; } .result.bad .r-head { color: #ff8a8a; }
@@ -217,7 +219,8 @@ body[data-view="session"], body[data-view="summary"] { background: var(--bg-sess
 /* ---------- summary ---------- */
 .summary { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .sum-scroll { flex: 1; overflow-y: auto; padding: 26px 20px 10px; }
-.ring { width: 132px; height: 132px; border-radius: 50%; margin: 6px auto 16px; display: grid; place-items: center; }
+.ring { width: 132px; height: 132px; border-radius: 50%; margin: 6px auto 16px; display: grid; place-items: center;
+  background: conic-gradient(var(--green) calc(var(--pct, 0) * 1%), var(--track) 0); }
 .ring div { width: 104px; height: 104px; border-radius: 50%; background: var(--bg-session); display: grid; place-items: center; font-size: 30px; font-weight: 800; }
 .summary h1 { text-align: center; font-size: 25px; margin: 0 0 4px; }
 .summary p.lead { text-align: center; color: var(--muted); margin: 0 0 20px; }
@@ -230,10 +233,12 @@ body[data-view="session"], body[data-view="summary"] { background: var(--bg-sess
 .sum-foot .btn { flex: 1; }
 
 /* ---------- sheets + toast ---------- */
-.backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.6); z-index: 20; display: flex; align-items: flex-end; animation: fade .15s; }
+.backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; display: flex; align-items: flex-end; animation: fade .15s; }
+.backdrop::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.6); opacity: var(--dim, 1); }   /* (1.3.5: fades while the sheet is pulled down) */
 @keyframes fade { from { opacity: 0; } }
-.sheet { width: 100%; max-height: 90%; overflow-y: auto; background: #1e1d27; border-radius: 24px 24px 0 0; padding: 10px 20px 22px; animation: up .2s ease-out; }
-@keyframes up { from { transform: translateY(40%); } }
+.sheet { position: relative; width: 100%; max-height: 90%; overflow-y: auto; background: #1e1d27; border-radius: 24px 24px 0 0; padding: 10px 20px 22px;
+  animation: up .32s cubic-bezier(.2,.9,.3,1); transition: transform .38s cubic-bezier(.2,.9,.3,1.08); }
+@keyframes up { from { transform: translateY(100%); } }
 .sheet .grip { width: 40px; height: 4px; border-radius: 2px; background: #45435a; margin: 0 auto 16px; }
 .sheet h3 { font-size: 20px; margin: 0 0 8px; }
 .sheet p { color: #c3c1d0; line-height: 1.5; font-size: 15px; margin: 0 0 14px; }
@@ -293,14 +298,13 @@ code { background: #14131b; padding: 2px 6px; border-radius: 6px; font-size: 13p
 textarea.paste.fc-ta { height: 82px; font-size: 15.5px; }
 body[data-view="fc"], body[data-view="fcsum"] { background: var(--bg-session); }
 .fc-top { justify-content: space-between; } .fc-count { font-size: 21px; font-weight: 700; }
-.fc-front { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; }
+.fc-front { flex: none; margin: auto 0; display: flex; flex-direction: column; align-items: center; padding: 8px 0 34px; }
 .fc-word { font-size: 46px; line-height: 1.2; font-weight: 600; text-align: center; overflow-wrap: anywhere; } .fc-word.long { font-size: 34px; }
 .fc-front.zh .fc-pos { margin-bottom: 14px; }
 .fc-front-m { font-size: 25px; max-width: 100%; }
 .fc-front-m li::before { line-height: 34px; }
-.fc-ask { text-align: center; font-size: 17px; margin: 0 20px 26px; }
+.fc-ask { text-align: center; font-size: 17px; margin: 18px 20px 14px; }
 .fc-show { background: var(--green); color: #0c2a1c; }
-.fc-back { padding-bottom: 236px; }          /* room for the floating days + Forgot / Remember panel */
 .fc-back .r-note { margin: 10px 0 0; }
 .fc-judge { display: flex; align-items: stretch; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; border-radius: 24px; background: rgba(35,34,44,.97);
   box-shadow: 0 8px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }   /* floats over the card: no scrolling down to answer (2.10) */
@@ -309,8 +313,8 @@ body[data-view="fc"], body[data-view="fcsum"] { background: var(--bg-session); }
 .fc-judge svg { width: 34px; height: 34px; } .fc-judge .forgot svg { color: #e0564f; } .fc-judge .remember svg { color: var(--green); }
 .fc-judge i { width: 2px; background: #14131b; margin: 18px 0; border-radius: 1px; }
 /* 1.3.4: the days before the card comes back, above Forgot / Remember, in one floating panel */
-.fc-foot { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; border-radius: 24px; background: rgba(35,34,44,.97); padding: 4px 12px 0;
-  box-shadow: 0 8px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+.fc-foot { position: relative; margin: 12px 16px 16px; z-index: 5; border-radius: 24px; background: rgba(35,34,44,.97); padding: 4px 12px 0;
+  box-shadow: 0 8px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }   /* (1.3.5: under the card, no longer floating over it) */
 .fc-foot .r-label { margin: 8px 4px 7px; font-size: 11px; }
 .fc-foot .days button { height: 40px; font-size: 15px; }
 .fc-foot .fc-judge { position: static; background: none; box-shadow: none; margin: 4px -12px 0; }
@@ -431,6 +435,78 @@ body[data-view="fc"], body[data-view="fcsum"] { background: var(--bg-session); }
 .rec-state > span { flex: 1; min-width: 0; }
 .bar.rec-bar { height: 8px; margin-top: 9px; }
 
+/* ---------- 1.3.5: motion – things that follow the finger, screens and cards that come in ---------- */
+/* the flash card: a card that follows the finger (app.js "things that follow the finger") */
+.fc-stage { flex: 1; min-height: 0; display: flex; padding: 6px 16px 0; perspective: 1400px; }
+.fc-card { flex: 1; min-width: 0; position: relative; border-radius: 28px; background: var(--surface); overflow: hidden; cursor: grab;
+  box-shadow: 0 14px 34px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.05);
+  transition: transform .45s cubic-bezier(.2,.9,.3,1.18); will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.fc-card.dragging { transition: none; cursor: grabbing; }
+.fc-card.fling { transition: transform .25s cubic-bezier(.45,0,.9,.55); }
+.fc-card.flip-out { transform: rotateY(90deg); transition: transform .17s cubic-bezier(.5,0,1,.6); }
+.fc-card.enter { animation: fcEnter .38s cubic-bezier(.2,.9,.3,1.12) both; }
+.fc-card.flip { animation: fcFlip .28s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes fcEnter { from { opacity: 0; transform: translate3d(0, 34px, 0) scale(.9); } }
+@keyframes fcFlip { from { transform: rotateY(-90deg); } }
+.fc-scroll { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 20px 24px;
+  touch-action: pan-y; }        /* the browser scrolls up and down only: a sideways drag is the app's (swipe) */
+.fc-card.front .fc-scroll { display: flex; flex-direction: column; }
+.fc-tap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13px; color: var(--muted); pointer-events: none; }
+/* swiped sideways: the colour and the word of the answer it will give */
+.fc-card::before, .fc-card::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; }
+.fc-card::before { box-shadow: inset 0 0 0 3px var(--green); background: rgba(55,200,139,.10); }
+.fc-card::after { box-shadow: inset 0 0 0 3px var(--red); background: rgba(255,100,100,.10); }
+.fc-card.back::before { opacity: calc(var(--p, 0) * 1.4); } .fc-card.back::after { opacity: calc(var(--p, 0) * -1.4); }
+.fc-stamp { position: absolute; top: 26px; z-index: 3; padding: 5px 12px; border: 3px solid; border-radius: 12px; font-size: 19px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.fc-stamp.ok { left: 18px; color: var(--green); transform: rotate(-12deg); opacity: calc(var(--p, 0) * 1.6); }
+.fc-stamp.bad { right: 18px; color: var(--red); transform: rotate(12deg); opacity: calc(var(--p, 0) * -1.6); }
+.fc-card.dragging .fc-stamp { transition: none; }
+/* around the card: Show answer goes, the days + Forgot / Remember come up; and back again for the next card */
+.fc-ask, .fc-sfoot, .fc-foot { transition: opacity .18s, transform .22s; }
+.flipping .fc-ask, .flipping .fc-sfoot { opacity: 0; transform: translate3d(0, 14px, 0); }
+.flinging .fc-foot { opacity: 0; transform: translate3d(0, 24px, 0); }
+.fc-ask.enter, .fc-sfoot.enter { animation: riseIn .34s .06s cubic-bezier(.2,.9,.3,1) both; }
+.fc-foot.flip { animation: riseIn .34s .05s cubic-bezier(.2,.9,.3,1.1) both; }
+@keyframes riseIn { from { opacity: 0; transform: translate3d(0, 26px, 0); } }
+html body[data-view="fc"] #toast { top: calc(var(--st, 0px) + 64px); bottom: auto; }     /* (not over the days and Forgot / Remember) */
+/* a sheet pulled down follows the finger, and slides away when let go far enough (or when it closes) */
+.sheet .grip { cursor: grab; }
+.backdrop::before { transition: opacity .3s; }
+.backdrop.dragging::before, .sheet.dragging { transition: none; }
+.backdrop.leaving { pointer-events: none; animation: none; }
+.backdrop.leaving::before { animation: fadeOut .26s ease-in both; }
+.backdrop.leaving .sheet { animation: sheetDown .26s cubic-bezier(.4,0,1,.7) both; }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes sheetDown { to { transform: translate3d(0, 105%, 0); } }
+/* the result of a sentence can be pulled down too */
+.r-grip { margin: -10px auto 10px; background: rgba(255,255,255,.28); width: 40px; height: 4px; border-radius: 2px; }
+/* screens: a tab, a session, a summary come in */
+.view-in { animation: viewIn .3s cubic-bezier(.2,.8,.3,1) both; }
+.session.view-in { animation-name: fadeIn; }                  /* (no movement around the answer field: the iPhone's cursor would lag behind) */
+@keyframes viewIn { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+@keyframes fadeIn { from { opacity: 0; } }
+.nav .ni.pop { animation: pop .38s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 40% { transform: scale(1.22); } }
+.s-q.q-in { animation: qIn .34s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes qIn { from { opacity: 0; transform: translate3d(36px, 0, 0); } }
+/* summaries: the ring fills, the rows come one after the other */
+@property --pct { syntax: '<number>'; inherits: false; initial-value: 0; }
+.summary.anim .ring { animation: ringFill 1s .15s cubic-bezier(.3,.8,.3,1) both; }
+@keyframes ringFill { from { --pct: 0; } }
+.summary.anim .sum-row { animation: riseIn .4s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(.25s + var(--i, 0) * 45ms); }
+/* buttons give way under the finger */
+.days button { transition: background .18s, color .18s, transform .12s; }
+.days button:active, .chip:active, .tool:active, .fc-judge button:active, .btn-check:not(:disabled):active, .btn-continue:active, .pill:active { transform: scale(.94); }
+.chip, .tool, .btn-check, .btn-continue, .pill { transition: transform .12s, background .18s, color .18s; }
+.fc-judge button { transition: transform .12s, background .15s; }
+.fc-judge button:active svg { transform: scale(1.15); } .fc-judge svg { transition: transform .15s; }
+/* less motion (iPhone: Settings → Accessibility → Motion → Reduce Motion) */
+@media (prefers-reduced-motion: reduce) {
+  .fc-card, .sheet, .result, .bar i { transition-duration: .01s; }
+  .sheet, .view-in, .nav .ni.pop, .s-q.q-in, .fc-card.enter, .fc-card.flip, .fc-ask.enter, .fc-sfoot.enter, .fc-foot.flip, .summary.anim .ring, .summary.anim .sum-row { animation: none; }
+}
+
 /* ---------- light theme (1.3.1): Preferences → Appearance (Dark / Light / Auto) sets html.light ---------- */
 html.light { color-scheme: light;
   --bg: #f5f3fa; --bg-session: #f5f3fa; --surface: #ffffff; --surface2: #ebe8f3; --line: #d9d5e6;
@@ -479,7 +555,7 @@ html.light .caret, html.light .dots i { background: #6a3fd6; }
 html.light .ai-err, html.light .sheet p.ai-err, html.light .sheet p.bk-warn, html.light .menu-item small.warn { color: #b4541a; }
 html.light .sheet p.pat-note, html.light .sheet p.ai-credit, html.light .sheet p.fc-tip, html.light .sheet p.pref-tip, html.light .note-card .nc-x { color: #7d7a90; }
 html.light .sum-row { border-bottom-color: #e6e3ee; }
-html.light .backdrop { background: rgba(20,15,40,.35); }
+html.light .backdrop::before { background: rgba(20,15,40,.35); }
 html.light .sheet { background: #fff; } html.light .sheet .grip { background: #d3cfe0; }
 html.light .sheet p, html.light .d-alt, html.light .fc-via, html.light .fc-unblur, html.light .bk-col ul, html.light .sheet ol.tutor-steps { color: #4a4760; }
 html.light textarea.paste, html.light code { background: #f5f3fa; }
@@ -489,6 +565,9 @@ html.light #toast { background: #1b1a22; color: #fff; }
 html.light .fc-show { color: #fff; }
 html.light .fc-judge, html.light .fc-foot { background: rgba(255,255,255,.97); box-shadow: 0 8px 28px rgba(40,30,80,.18), 0 0 0 1px rgba(0,0,0,.05); }
 html.light .fc-foot .fc-judge { background: none; box-shadow: none; }
+html.light .fc-card { box-shadow: 0 12px 30px rgba(40,30,80,.14), 0 0 0 1px rgba(0,0,0,.05); }
+html.light .r-grip { background: rgba(0,0,0,.16); }
+html.light .result.show.peek { box-shadow: 0 -8px 26px rgba(40,30,80,.18); }
 html.light .fc-judge button { color: #4a4760; } html.light .fc-judge button:active { background: rgba(0,0,0,.05); } html.light .fc-judge i { background: #e6e3ee; }
 html.light .fc-senses.off { color: #8a879c; } html.light .fc-senses.off .star-btn { color: #b5b2c4; }
 html.light .acc-bar button { box-shadow: 0 2px 0 #d3cfe0; } html.light .acc-bar button:active { color: #fff; }
