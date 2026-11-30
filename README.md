@@ -1,6 +1,6 @@
 # Vamos 西语 – web app for iPhone
 
-Spanish sentence practice for Chinese speakers: 673 sentences (中文 → español), flash cards with 5,100 words, and an AI tutor (DeepSeek) that explains wrong answers in Chinese.
+Spanish sentence practice for Chinese speakers: 673 sentences (中文 → español), flash cards with 10,500 words, and an AI tutor (DeepSeek) that explains wrong answers in Chinese.
 This folder is the iPhone version: a web app that you put on the Home Screen. It opens full-screen with its own icon, works offline, and keeps the progress on the phone.
 
 ## Put it online (once, about 5 minutes)
@@ -42,5 +42,6 @@ Upload the changed files to the same repository again (Add file → Upload files
 - The app works without internet after the first start. Only the AI tutor needs internet; it sends the Chinese sentence, the correct answer and your answer to `api.deepseek.com`.
 - Every repository of one GitHub account shares the same web address (`YOUR-NAME.github.io`) and therefore the same browser storage. Do not put pages from other people under the same account.
 - Files: `index.html`, `web.js`, `web.css`, `sw.js` (offline copy), `manifest.webmanifest` and `icons/` are the web-app parts; `app.js`, `check.js`, `online.js`, `styles.css` and `data/` are the same as in the Android app.
+- `tools/` is not part of the app: the word lists and scripts that added the 1.3.5 words to `data/dict.js` (see PROGRESS.md).
 
 Sources of the content and licences: in the app, gear → About and credits. The dictionary data comes from doozan/spanish_data (CC BY-SA).

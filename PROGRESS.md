@@ -2,6 +2,43 @@
 
 Notes for continuing this work later (for you or for Claude).
 
+## 1.3.5 (2026-11-30): 10,506 words in the dictionary – web app only
+User: "I feel that the cards database is rather limited. can you extend it to cover a more considerable amount of words?
+basic words like sarten I couldn't find".
+- Why sartén was missing: 1.1 took the most common lemmas of the subtitle frequency list (rows up to about 6,200). Words of
+  the kitchen, the house, the body … rank lower there (sartén 7,413, fregadero 11,050, enchufe 12,907, cordero 14,411).
+- +5,359 words (5,147 → 10,506: 3,085 nouns, 1,225 adjectives, 895 verbs, 142 adverbs, 7 numbers, 4 interjections, 1 conj):
+  - `tools/themes.txt`: about 1,400 everyday words by theme (kitchen, food, house, cleaning, tools, body, health, clothes,
+    family, jobs, city and shops, transport, travel, nature, weather, plants, animals, school and office, technology,
+    sports, music, colours and shapes, feelings, nationalities, everyday verbs). The 819 the dictionary lacked were added.
+  - the frequency list rows 6,000–14,000 not in the dictionary yet, without names, English words, vulgar words, Greek
+    letters, diminutives and superlatives, and adjectives that are only the participle of a verb already there.
+- Meanings in Chinese written in 19 batches: `tools/words/b01.txt` … `b19.txt`, one word per line,
+  `word | pos[:info] | meaning / meaning` (info only to override Wiktionary: `n:f`, `n:m`, `n:f;m`). Regional notes as in
+  1.1 (拉美, 西班牙, 墨西哥 …).
+- `tools/add_words.py SPANISH_DATA VERBECC_DIR [--show] [--fem] [--write]` makes the rows in dict.js's format without the
+  Android project's build_dict.py: gender, feminine (`m;f=bióloga`) and irregular plurals (`pl=`) from Wiktionary
+  (doozan/spanish_data `es-en.data`, `es_allforms.csv`), adjective `f=` only where app.js would guess the feminine wrong
+  (`f=común`), forms from `es_allforms.csv`. New rows are inserted by frequency rank; old rows stay as they were. Words
+  already in dict.js are skipped, so more files can be added later.
+- Verbs: `tools/conj.py` = verbecc 2.1.0's XML templates (the unpacked wheel; its ML part isn't needed) in dict.js's
+  format, reflexive headwords too (me peino …, péinate, peinándose). It matches 1,079 of the 1,096 tables of 1.1 exactly
+  (the rest: haber's "ha (hay)", nevar & co. with 3rd person only, pasar/suceder/resultar, ML-guessed ones). Every new
+  table is checked against Wiktionary's forms of the verb; wrong templates are fixed in conj.py (TEMPLATE, CHANGE, FIX:
+  esparcir, ingerir, retorcer, tronar, helar, abolir, acontecer, entrever, rehacer, degollar, participles of omitir,
+  incurrir, recubrir, comprimir …). Unknown verbs get regular endings by their ending (-uar like actuar, -zar, -car …).
+- Old rows fixed (12): the imperative tú of the compounds of tener, venir and ver had no accent (deten → detén, obtén,
+  mantén, sostén, contén, retén, entretén, intervén, convén, prevén, provén; prever: prevés, prevé, preví, previó).
+- app.js: `FC_EL` + alga, arca, aria, aura, asta (el alga); search: a word form that is the start of its own word keeps its
+  label (detén showed detener without "imperative · tú", because detener starts with "deten"); counts and About: 10,500
+  words, credits mention Wiktionary; VERSION 1.3.5. sw.js VERSION by hand. README: 10,500 words, tools/.
+- dict.js 720 KB → 1.46 MB (loaded at the first search in Cards; precached by sw.js).
+- The new words have no recordings: they use the phone's voice (the silent switch mutes it). See "Open points".
+- Tests (Playwright, iPhone 14 Pro size): sartén / sarten / sartenes / 平底锅 / 洗碗机 / friego (fregar · present · yo) /
+  péinate (peinar · imperative · tú + te) / detén / prevé / tengo / come / casa; entry sheets (la sartén · las sartenes,
+  the tables of fregar); search offline with the service worker; every new row checked (Chinese meanings, a gender for
+  every noun, 7 complete tenses for every verb).
+
 ## 1.3.4 (2026-11-26): flash cards come back after the days you choose – web app only
 User (with Juzi's PROGRESS/README for reference): "for the flashcards study, also add days counter before showing the card
 again. same as for sentences, suggest the next default number of days after a correct answer. for new cards start with 1,
@@ -206,3 +243,7 @@ Main Spanish: Latin American, chosen by the user (Spain forms accepted, Spain vo
 - Juzi Online (not Frase): its `Sync.available()` only returns true for the ".ai" package, so Juzi Online shows no Drive
   backup file. Change it to `return true;` if wanted (as done here).
 - More recordings: the words added in 1.0 and any new words need another Lingua Libre download (the same browser route).
+- 1.3.5's 5,359 new words have no recordings. Either Piper recordings (like the sentences of 1.3.2: es_MX "claude", about
+  3 KB a word) or another Lingua Libre download. data/words.js and the "Offline recordings" list would grow with them.
+- Android project: copy web/data/dict.js from this repo (or bring tools/words/*.txt into dict/es_zh.txt, whose format
+  differs), and the FC_EL / search change of app.js.

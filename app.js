@@ -14,7 +14,7 @@
   var INTERVALS = [1, 5, 10, 15, 20, 30, 60, 90];      // "show again in N days" choices
   var FC_INTERVALS = [1, 2, 4, 8, 16, 32, 64, 96];     // the same for flash cards (1.3.4)
   var SESSION_SIZE = 10;
-  var VERSION = '1.3.4';
+  var VERSION = '1.3.5';
   var KEY = 'frase-state-v1';
   var Native = window.FraseBridge || window.AndroidBridge || null;
   /* where it runs: the Android app (Java shell) or a browser / the web app on the Home Screen of an iPhone */
@@ -773,7 +773,8 @@
   };
 
   /* ---------------- flash cards: Spanish words with their meanings in Chinese ----------------
-     Dictionary: data/dict.js (about 5,100 words, most common first; tools/build_dict.py from dict/es_zh.txt), loaded the
+     Dictionary: data/dict.js (about 10,500 words, most common first; tools/build_dict.py from dict/es_zh.txt, and 1.3.5's
+     everyday words from tools/words/*.txt added by tools/add_words.py), loaded the
      first time it is needed. Rows: word, part of speech, gender / feminine, meanings, forms, conjugation (verbs).
      A starred card is a copy (word, part of speech, gender, meanings) kept in the progress, so studying needs no
      dictionary, the backup file carries the cards, and a card can be edited or written by hand.
@@ -787,7 +788,7 @@
     conj: 'conjunction', interj: 'interjection', art: 'article', contr: 'contraction', prop: 'name' };
   var FC_CLITIC = /(me|te|se|nos|os|lo|la|los|las|le|les)$/;
   /* feminine nouns that take "el" (stressed a- / ha-) */
-  var FC_EL = dict({ agua: 1, aula: 1, alma: 1, arma: 1, hambre: 1, hacha: 1, ala: 1, ama: 1, ancla: 1, arpa: 1, asma: 1, ave: 1, habla: 1, hada: 1, haba: 1, hampa: 1, asa: 1, aspa: 1, alba: 1, acta: 1, ansia: 1, 'área': 1, 'águila': 1, 'álgebra': 1 });
+  var FC_EL = dict({ agua: 1, aula: 1, alma: 1, arma: 1, hambre: 1, hacha: 1, ala: 1, ama: 1, ancla: 1, arpa: 1, asma: 1, ave: 1, habla: 1, hada: 1, haba: 1, hampa: 1, asa: 1, aspa: 1, alba: 1, acta: 1, ansia: 1, alga: 1, arca: 1, aria: 1, aura: 1, asta: 1, 'área': 1, 'águila': 1, 'álgebra': 1 });
   var FC_TENSES = [['Present', '现在时'], ['Preterite', '简单过去时'], ['Imperfect', '过去未完成时'], ['Future', '将来时'], ['Conditional', '条件式'], ['Present subjunctive', '虚拟式现在时']];
   var FC_PERS = ['yo', 'tú', 'él · ella · usted', 'nosotros', 'vosotros', 'ellos · ustedes'];
   var FC_IMP = ['tú', 'usted', 'nosotros', 'vosotros', 'ustedes'];
@@ -1021,7 +1022,7 @@
     if (!key) return [];
     fcLookup(low).forEach(function (e) { e.via = fcFormNote(e, low); add(e); });
     var exact = out.length;
-    if (key.length >= 2) for (i = 0; i < db.length && out.length < exact + FC_LIMIT; i++) if (db[i].key.indexOf(key) === 0) { db[i].via = ''; add(db[i]); }
+    if (key.length >= 2) for (i = 0; i < db.length && out.length < exact + FC_LIMIT; i++) if (db[i].key.indexOf(key) === 0 && !seen[db[i].i]) { db[i].via = ''; add(db[i]); }   // detén keeps "imperative · tú" though detener starts with it
     return out;
   }
 
@@ -1620,12 +1621,12 @@
   }
   function creditsSheet() {
     fcWordAudio(function () {
-      openSheet('<h3>Vamos ' + VERSION + (WEB ? ' · web app' : '') + '</h3><p>Spanish sentence practice for Chinese speakers: 673 sentences in 19 topics, written in Spanish with Latin American Spanish as the main form (forms from Spain are accepted too), and flash cards with 5,100 common words.</p>' +
+      openSheet('<h3>Vamos ' + VERSION + (WEB ? ' · web app' : '') + '</h3><p>Spanish sentence practice for Chinese speakers: 673 sentences in 19 topics, written in Spanish with Latin American Spanish as the main form (forms from Spain are accepted too), and flash cards with 10,500 common words.</p>' +
         (WEB ? '<div class="r-label">Sentence recordings</div><p class="credits">' + SAY_CREDIT + '</p>' : '') +
         ('<div class="r-label">Word recordings</div><p class="credits">Native speakers on Lingua Libre (lingualibre.org), from Wikimedia Commons: ' + esc(FC.credits || 'see licenses/lingualibre.txt') +
         '. Licences CC BY-SA 4.0, CC BY 4.0 or CC0, as listed per file in ' + (WEB ? '<a href="licenses/lingualibre.txt" target="_blank" rel="noopener">licenses/lingualibre.txt</a>' : 'licenses/lingualibre.txt inside the app') + '. Silence trimmed, loudness evened, re-encoded.</p>') +
         (WEB ? '<p class="credits">Words without a recording, and your own sentences, are read by the Spanish voice of this ' + DEVICE + '.</p>' : '') +
-        '<div class="r-label">Dictionary</div><p class="credits">Word order and the forms people use: doozan/spanish_data (CC BY-SA), from the OpenSubtitles frequency list of hermitdave/FrequencyWords. Conjugation tables: made with verbecc (LGPL). Meanings in Chinese: written for Vamos.</p>' +
+        '<div class="r-label">Dictionary</div><p class="credits">Word order, genders and the forms people use: doozan/spanish_data (CC BY-SA), from Wiktionary and the OpenSubtitles frequency list of hermitdave/FrequencyWords. Conjugation tables: made with verbecc (LGPL). Meanings in Chinese: written for Vamos.</p>' +
         '<div class="r-label">AI tutor</div><p class="credits">DeepSeek, online, with your own API key (optional).</p>' +
         '<div class="actions"><button class="btn" data-act="close-sheet">Done</button></div>', 'credits');
     });

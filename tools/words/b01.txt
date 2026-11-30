@@ -1,0 +1,298 @@
+sartén | n:f | 平底锅，煎锅（墨西哥等地多说 el sartén）
+cazo | n | 小锅，奶锅 / 长柄勺
+cacerola | n | 炖锅，带柄的锅
+cazuela | n | 砂锅，炖锅 / 炖菜
+cucharita | n | 小勺，茶匙
+cucharón | n | 长柄勺，汤勺
+platillo | n | 小碟，茶托 / （拉美）一道菜 / 镲（乐器）
+jarra | n | 壶，水壶 / 大啤酒杯
+jarrón | n | 花瓶
+termo | n | 保温瓶，暖水瓶 / （西班牙）热水器
+tetera | n | 茶壶
+cafetera | n | 咖啡壶，咖啡机
+hervidor | n | 烧水壶，电水壶
+tostadora | n | 烤面包机
+licuadora | n | 榨汁机，搅拌机
+batidora | n | 打蛋器，搅拌器
+exprimidor | n | 榨汁器
+microondas | n | 微波炉
+hornillo | n | 小炉子，炉灶
+estufa | n | 暖炉，取暖器 / （拉美）炉灶
+fogón | n | 炉灶 / 篝火
+congelador | n | 冰柜，冷冻室
+lavavajillas | n | 洗碗机 / 洗洁精
+lavaplatos | n | 洗碗机 / （拉美）洗碗池
+fregadero | n | 洗碗池，水槽
+grifo | n | 水龙头 / 狮鹫（神话动物）
+escurridor | n | 沥水架，碗碟架 / 滤盆
+colador | n | 滤网，漏勺
+rallador | n | 擦丝器，礤床
+abrelatas | n | 开罐器
+sacacorchos | n | 开瓶塞器，螺旋开瓶器
+abrebotellas | n | 开瓶器
+rodillo | n | 擀面杖 / 滚筒，滚子
+espátula | n | 锅铲 / 刮刀
+pinza | n | 夹子 / 镊子 / 钳子
+embudo | n | 漏斗
+mantel | n | 桌布
+delantal | n | 围裙
+paño | n | 布，抹布 / 呢料
+esponja | n | 海绵
+estropajo | n | 百洁布，刷锅布
+detergente | n | 洗涤剂，洗衣粉
+aluminio | n | 铝 / papel de aluminio 锡纸
+pizca | n | 一点儿，一撮 / una pizca de sal 一撮盐
+ración | n | 一份（食物） / 配给量
+rodaja | n | （圆形的）薄片：una rodaja de limón 一片柠檬
+loncha | n | （火腿、奶酪等的）薄片
+tarro | n | 罐子，瓶子
+envase | n | 包装，容器
+tupper | n | 保鲜盒，饭盒
+guisar | v | 炖，烧（菜） / 做饭
+asar | v | 烤 / （-se）热得受不了
+hornear | v | （用烤箱）烤，烘焙
+tostar | v | 烤（面包） / 炒（咖啡等） / 晒黑
+cocer | v | 煮 / 烧制（陶器）
+descongelar | v | 解冻
+rallar | v | 擦成丝，磨碎
+untar | v | 涂，抹（黄油等） / 贿赂
+aliñar | v | 调味，给（沙拉）拌调料
+sazonar | v | 调味
+condimentar | v | 调味，加作料
+escurrir | v | 沥干 / 拧干 / （-se）溜走，滑掉
+exprimir | v | 榨（汁），挤 / 压榨，充分利用
+amasar | v | 揉（面） / 积攒（财富）
+saborear | v | 品尝，细细品味
+sorber | v | 吸，啜饮 / 吸收
+merienda | n | 下午茶，下午的点心
+tentempié | n | 小吃，点心
+aperitivo | n | 开胃酒 / 开胃小吃
+entrante | n,adj:m | 前菜，头盘 / （形容词）下一个的，即将到来的：la semana entrante 下周
+tostada | n | 烤面包片，吐司 / （墨西哥）油炸玉米饼
+magdalena | n | 玛德琳小蛋糕，纸杯小蛋糕
+churro | n | 西班牙油条（吉事果） / （口语）搞砸的东西
+rosquilla | n | 环形甜甜圈
+dona | n | 甜甜圈（拉美）
+croqueta | n | 炸丸子，可乐饼
+empanada | n | 馅饼，酥饼
+tortilla | n | （西班牙）土豆鸡蛋饼 / （墨西哥）玉米饼
+burrito | n | 墨西哥卷饼 / 小毛驴
+quesadilla | n | 奶酪馅饼（墨西哥）
+tamal | n | 玉米粽子（拉美）
+arepa | n | 玉米饼（委内瑞拉、哥伦比亚）
+paella | n | 西班牙海鲜饭
+puré | n | 泥，糊：puré de papas 土豆泥
+guiso | n | 炖菜
+estofado | n | 炖肉，炖菜
+espagueti | n | 意大利面条
+macarrones | n:m | 通心粉
+levadura | n | 酵母
+vinagre | n | 醋
+mostaza | n | 芥末，芥末酱
+mayonesa | n | 蛋黄酱
+mermelada | n | 果酱
+margarina | n | 人造黄油
+nata | n | （西班牙）奶油 / 奶皮
+yema | n | 蛋黄 / 指尖 / 嫩芽
+clara | n | 蛋清，蛋白 / （西班牙）柠檬啤酒
+tocino | n | 培根，咸猪肉
+chorizo | n | 西班牙辣香肠 / （西班牙口语）小偷
+salchichón | n | 风干香肠
+embutido | n | 香肠类，腊肠
+res | n | 牲畜（牛等） / carne de res 牛肉（拉美）
+ternera | n | 牛肉，小牛肉 / 小母牛
+cordero | n | 羔羊，小羊 / 羊肉
+chuleta | n | 排骨，肉排 / （口语）小抄
+albóndiga | n | 肉丸
+marisco | n | 海鲜，贝类
+atún | n | 金枪鱼
+salmón | n | 三文鱼，鲑鱼
+bacalao | n | 鳕鱼
+sardina | n | 沙丁鱼
+merluza | n | 无须鳕（鱼）
+trucha | n | 鳟鱼
+mejillón | n | 贻贝，青口
+almeja | n | 蛤蜊
+ostra | n | 牡蛎，生蚝
+pulpo | n | 章鱼
+calamar | n | 鱿鱼
+sepia | n | 墨鱼 / 深褐色
+anchoa | n | 凤尾鱼，鳀鱼
+mandarina | n | 橘子
+lima | n | 青柠 / 锉刀
+frambuesa | n | 覆盆子，树莓
+mora | n | 黑莓 / 桑葚
+arándano | n | 蓝莓 / 蔓越莓
+cereza | n | 樱桃
+ciruela | n | 李子 / ciruela pasa 西梅干
+albaricoque | n | 杏
+damasco | n | 杏（南美） / 锦缎
+higo | n | 无花果
+kiwi | n | 猕猴桃，奇异果 / 几维鸟
+mango | n | 芒果 / 把手，柄
+papaya | n | 木瓜，番木瓜
+piña | n | 菠萝 / 松果
+melón | n | 甜瓜，哈密瓜
+granada | n | 石榴 / 手榴弹
+guayaba | n | 番石榴
+maracuyá | n:m | 百香果
+dátil | n | 椰枣
+pasa | n | 葡萄干
+almendra | n | 杏仁
+avellana | n | 榛子
+cacahuete | n | 花生（西班牙）
+maní | n | 花生（拉美）
+pistacho | n | 开心果
+castaña | n | 栗子
+aceituna | n | 橄榄
+legumbre | n | 豆类
+lechuga | n | 生菜
+pepino | n | 黄瓜
+berenjena | n | 茄子
+calabacín | n | 西葫芦，绿皮南瓜
+calabaza | n | 南瓜 / 葫芦
+espinaca | n | 菠菜
+col | n | 卷心菜
+repollo | n | 卷心菜，洋白菜
+coliflor | n | 花椰菜，菜花
+brócoli | n | 西兰花
+apio | n | 芹菜
+rábano | n | 萝卜，小红萝卜
+remolacha | n | 甜菜
+nabo | n | 芜菁，白萝卜
+puerro | n | 韭葱，大葱
+espárrago | n | 芦笋
+alcachofa | n | 洋蓟 / 花洒头
+elote | n | 玉米棒（墨西哥、中美洲）
+guisante | n | 豌豆（西班牙）
+arveja | n | 豌豆（拉美）
+judía | n | 菜豆，豆子（西班牙） / judía verde 四季豆
+frijol | n | 菜豆，豆子（拉美）
+poroto | n | 菜豆，豆子（南美）
+garbanzo | n | 鹰嘴豆
+lenteja | n | 小扁豆
+haba | n | 蚕豆
+soja | n | 大豆，黄豆 / salsa de soja 酱油
+perejil | n | 欧芹，香芹
+cilantro | n | 香菜，芫荽
+albahaca | n | 罗勒
+orégano | n | 牛至（香料）
+romero | n:m | 迷迭香 / 朝圣者
+tomillo | n | 百里香
+laurel | n | 月桂（叶）
+menta | n | 薄荷
+canela | n | 肉桂
+jengibre | n | 姜
+comino | n | 孜然 / 一点点（me importa un comino 我毫不在乎）
+azafrán | n | 藏红花
+vainilla | n | 香草，香子兰
+gaseosa | n | 汽水
+infusión | n | 花草茶 / 泡制
+cacao | n | 可可
+sidra | n | 苹果酒
+tequila | n:m | 龙舌兰酒
+chicle | n | 口香糖
+bombón | n | 夹心巧克力 / （口语）美女，帅哥
+flan | n | 焦糖布丁
+natillas | n:f | 蛋奶羹
+gelatina | n | 果冻 / 明胶
+turrón | n | 杏仁糖（圣诞节吃）
+agrio | adj | 酸的 / 尖刻的
+soso | adj | 淡而无味的 / 乏味的，没意思的
+insípido | adj | 无味的 / 乏味的
+crujiente | adj | 脆的，酥脆的
+jugoso | adj | 多汁的 / 有利可图的
+grasiento | adj | 油腻的
+tostado | adj | 烤过的 / 晒黑的 / 浅褐色的
+templado | adj | 温和的 / 温热的
+sediento | adj | 口渴的 / 渴望的
+vegetariano | adj,n | 素食的 / 素食者
+vegano | adj,n | 纯素的 / 纯素食者
+chalé | n | 别墅
+despensa | n | 食品储藏室
+recibidor | n:m | 门厅，玄关
+ático | n | 顶层公寓 / 阁楼
+desván | n | 阁楼
+buhardilla | n | 阁楼，顶楼房间
+huerto | n | 菜园，果园
+azotea | n | 屋顶平台，天台
+portón | n | 大门
+persiana | n | 百叶窗，卷帘
+pomo | n | 门把手（圆形）
+picaporte | n | 门把手 / 门环
+manija | n | 把手，柄
+bisagra | n | 合页，铰链
+enchufe | n | 插头 / 插座 / （口语）门路，关系
+interruptor | n | 开关
+bombilla | n | 灯泡 / 吸管（喝马黛茶用）
+taburete | n | 凳子，高脚凳
+mecedora | n | 摇椅
+litera | n | 上下铺 / 卧铺
+cojín | n | 靠垫，坐垫
+cobija | n | 毯子，被子（拉美）
+edredón | n | 羽绒被，被子
+colcha | n | 床罩
+funda | n | 套子，罩 / funda de almohada 枕套
+ropero | n | 衣柜
+cómoda | n | 五斗柜，抽屉柜
+mesilla | n | 床头柜
+estante | n | 架子，搁板
+estantería | n | 书架，货架
+perchero | n | 衣帽架
+percha | n | 衣架
+tapete | n | 小地毯 / 桌垫
+florero | n | 花瓶
+maceta | n | 花盆
+despertador | n | 闹钟
+cesta | n | 篮子
+papelera | n | 废纸篓，垃圾桶
+lavamanos | n | 洗手盆
+inodoro | n | 马桶，抽水马桶
+retrete | n | 厕所，马桶
+váter | n | 马桶，厕所（西班牙）
+albornoz | n | 浴袍
+champú | n | 洗发水
+gel | n | 凝胶 / gel de ducha 沐浴露
+acondicionador | n | 护发素 / 空调（aire acondicionado）
+dentífrico | n | 牙膏
+peine | n | 梳子
+secador | n | 吹风机
+maquinilla | n | 剃须刀
+cuchilla | n | 刀片 / 剃刀
+desodorante | n | 除臭剂，止汗剂
+pintalabios | n | 口红
+esmalte | n | 指甲油 / 搪瓷，珐琅 / 釉
+compresa | n | 卫生巾 / 敷布
+tampón | n | 卫生棉条 / 印台
+bastoncillo | n | 棉签
+electrodoméstico | n | 家用电器
+lavadora | n | 洗衣机
+secadora | n | 烘干机
+plancha | n | 熨斗 / 铁板：a la plancha 铁板烤的
+aspiradora | n | 吸尘器
+ventilador | n | 电风扇，风扇
+calefacción | n | 暖气，供暖
+calentador | n | 热水器 / 加热器
+radiador | n | 暖气片 / 散热器
+altavoz | n | 扬声器，音箱
+cargador | n | 充电器 / 弹匣
+escoba | n | 扫帚
+recogedor | n | 簸箕
+fregona | n | 拖把（西班牙）
+trapeador | n | 拖把（拉美）
+balde | n | 桶，水桶
+plumero | n | 鸡毛掸子
+lejía | n | 漂白剂（西班牙）
+cloro | n | 氯 / 漂白剂（拉美）
+suavizante | n | 柔顺剂
+reciclaje | n | 回收，循环利用
+suciedad | n | 脏东西，污垢 / 肮脏
+fregar | v | 擦洗，刷（碗、地） / （拉美口语）烦扰
+trapear | v | 拖地（拉美）
+planchar | v | 熨，熨烫
+tornillo | n | 螺丝，螺钉
+tuerca | n | 螺母，螺帽
+destornillador | n | 螺丝刀
+alicate | n | 钳子（多用复数 alicates）
+tenaza | n | 钳子，夹钳（多用复数 tenazas）
+sierra | n | 锯 / 山脉

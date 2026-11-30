@@ -1,0 +1,296 @@
+guepardo | n | 猎豹
+jirafa | n | 长颈鹿
+cebra | n | 斑马 / paso de cebra 斑马线
+hipopótamo | n:m | 河马
+rinoceronte | n:m | 犀牛
+dromedario | n | 单峰驼
+canguro | n:m | 袋鼠 / （西班牙）保姆，临时看孩子的人
+koala | n | 考拉，树袋熊
+panda | n:m | 熊猫
+gorila | n | 大猩猩 / （口语）保镖
+chimpancé | n | 黑猩猩
+venado | n:m | 鹿 / 鹿肉
+alce | n | 驼鹿，麋鹿
+jabalí | n:m | 野猪
+ardilla | n | 松鼠
+erizo | n:m | 刺猬 / erizo de mar 海胆
+murciélago | n:m | 蝙蝠
+topo | n | 鼹鼠 / （口语）卧底，内奸
+castor | n | 河狸
+nutria | n | 水獭
+mapache | n | 浣熊
+llama | n | 火焰 / 羊驼（美洲驼）
+alpaca | n | 羊驼（阿尔帕卡）
+foca | n | 海豹
+morsa | n | 海象
+delfín | n | 海豚
+medusa | n | 水母
+caracol | n | 蜗牛 / 海螺
+buitre | n | 秃鹫
+búho | n | 猫头鹰（有耳羽的）
+lechuza | n | 猫头鹰，仓鸮
+paloma | n | 鸽子
+gorrión | n:m | 麻雀
+golondrina | n | 燕子
+gaviota | n | 海鸥
+pingüino | n:m | 企鹅
+avestruz | n | 鸵鸟
+flamenco | n,adj | 弗拉门戈（舞蹈、音乐） / 火烈鸟 / （形容词）佛兰德的
+cisne | n | 天鹅
+colibrí | n | 蜂鸟
+cigüeña | n | 鹳
+culebra | n | 蛇（无毒的小蛇）
+lagarto | n | 蜥蜴
+lagartija | n | 小蜥蜴，壁虎 / （拉美）俯卧撑
+cocodrilo | n:m | 鳄鱼
+caimán | n | 凯门鳄，短吻鳄
+sapo | n:m | 蟾蜍，癞蛤蟆
+mosquito | n | 蚊子
+avispa | n | 黄蜂，马蜂
+polilla | n | 飞蛾，蛀虫
+cucaracha | n | 蟑螂
+escarabajo | n | 甲虫 / 大众甲壳虫汽车
+grillo | n | 蟋蟀
+saltamontes | n | 蚱蜢，蝗虫
+libélula | n | 蜻蜓
+mariquita | n:f | 瓢虫
+lombriz | n | 蚯蚓 / 寄生虫（蛔虫）
+pulga | n | 跳蚤
+piojo | n | 虱子
+garrapata | n | 蜱虫
+babosa | n | 鼻涕虫，蛞蝓
+pelaje | n | （动物的）毛皮
+escama | n | 鳞片
+aleta | n | 鳍 / 脚蹼（潜水用）
+colmena | n | 蜂箱，蜂巢
+maullar | v | （猫）喵喵叫
+asignatura | n | 科目，课程
+deberes | n:m | 家庭作业（西班牙）
+recreo | n | 课间休息 / 娱乐
+pizarra | n | 黑板，白板 / 石板
+tiza | n | 粉笔
+borrador | n | 草稿 / 黑板擦 / 橡皮
+rotulador | n | 记号笔，彩色水笔
+bolígrafo | n | 圆珠笔
+sacapuntas | n | 卷笔刀
+compás | n | 圆规 / 节拍
+calculadora | n | 计算器
+libreta | n | 笔记本，小本子
+diccionario | n | 词典，字典
+estuche | n | 盒子，套 / 笔袋，文具盒
+carpeta | n | 文件夹
+archivador | n | 文件柜 / 活页夹
+folio | n | A4 纸，一张纸 / 页码
+clip | n | 回形针 / 夹子
+chincheta | n | 图钉
+matemáticas | n:f | 数学
+física | n | 物理 / （físico 的阴性）
+química | n | 化学
+gramática | n | 语法
+vocabulario | n | 词汇
+ortografía | n | 拼写，正字法
+currículum | n | 简历
+nómina | n | 工资单 / 工资
+jubilación | n | 退休 / 养老金
+impresora | n | 打印机
+fotocopiadora | n | 复印机
+fotocopia | n | 复印件
+fax | n | 传真
+laptop | n:f | 笔记本电脑（拉美多说 la laptop）
+tableta | n | 平板电脑 / 药片 / 一板（巧克力）
+teclado | n | 键盘
+tecla | n | 键，按键
+cascos | n:m | 头戴式耳机（西班牙）
+wifi | n:m | 无线网络，Wi-Fi
+web | n:f | 网站，网页 / la web 万维网
+navegador | n | 浏览器 / 航海家
+buscador | n | 搜索引擎 / 寻找者
+escanear | v | 扫描
+chatear | v | 网上聊天
+teclear | v | 打字，敲键盘
+reiniciar | v | 重启 / 重新开始
+básquetbol | n | 篮球（拉美）
+voleibol | n | 排球
+golf | n | 高尔夫球
+natación | n | 游泳（运动）
+ciclismo | n | 自行车运动
+atletismo | n | 田径
+esquí | n | 滑雪 / 滑雪板
+surf | n | 冲浪
+yoga | n | 瑜伽
+raqueta | n | 球拍
+portería | n | 球门 / 门房
+liga | n | 联赛，联盟 / 松紧带
+peluche | n | 毛绒玩具
+columpio | n | 秋千
+tobogán | n | 滑梯
+puzle | n | 拼图
+rompecabezas | n | 拼图 / 难题
+dado | n | 骰子
+naipe | n | 纸牌，扑克牌
+chutar | v | 射门，用力踢球
+empatar | v | 打平，平局
+esquiar | v | 滑雪
+patinar | v | 滑冰，溜冰 / 打滑
+bucear | v | 潜水
+ocio | n | 空闲，休闲
+violonchelo | n | 大提琴
+flauta | n | 长笛 / 笛子
+trompeta | n | 小号
+saxofón | n | 萨克斯管
+arpa | n | 竖琴
+acordeón | n | 手风琴
+plateado | adj | 银色的 / 镀银的
+turquesa | n,adj | 绿松石 / （形容词）青绿色的
+lila | adj,n | 淡紫色的 / （名词）丁香花
+granate | adj,n | 深红色的，酒红色的 / （名词）石榴石
+triángulo | n | 三角形 / 三角铁（乐器）
+rectángulo | n | 长方形，矩形
+óvalo | n | 椭圆形
+liso | adj | 平滑的 / 直的（头发） / 纯色的，无花纹的
+rugoso | adj | 粗糙的，有皱纹的
+áspero | adj | 粗糙的 / 粗鲁的，生硬的
+puntiagudo | adj | 尖的
+afilado | adj | 锋利的
+quincena | n | 半个月，十五天 / 半月工资
+milenio | n | 千年
+feriado | n | 节假日（拉美）
+festivo | adj,n | 节日的 / （名词）节假日
+enfado | n | 生气，恼怒（西班牙）
+enojo | n | 生气，恼怒（拉美）
+celos | n:m | 嫉妒，吃醋 / tener celos 吃醋
+aburrimiento | n | 无聊，厌烦
+ilusionado | adj | 满怀期待的，兴奋的
+avergonzado | adj | 羞愧的，难为情的
+antipático | adj | 讨人嫌的，不友善的
+maleducado | adj,n | 没礼貌的，没教养的 / 没教养的人
+extrovertido | adj | 外向的
+introvertido | adj | 内向的
+hablador | adj | 爱说话的，健谈的
+tacaño | adj,n | 吝啬的，小气的 / 小气鬼
+perezoso | adj,n | 懒惰的 / （名词）树懒
+puntual | adj | 准时的 / 个别的，偶然的
+ordenado | adj | 整齐的，有条理的 / 爱整洁的
+desordenado | adj | 乱七八糟的，凌乱的 / 不爱整洁的
+pesimista | adj,n | 悲观的 / 悲观主义者
+flaco | adj | 瘦的
+moreno | adj | 黑头发的 / 皮肤黝黑的，棕色的
+canoso | adj | 头发花白的
+calvo | adj | 秃头的
+hipoteca | n | 房贷，抵押贷款
+regatear | v | 讨价还价 / （足球）盘带过人
+coreano | adj,n | 韩国的，朝鲜的 / 韩国人 / 韩语
+ecuatoriano | adj,n | 厄瓜多尔的 / 厄瓜多尔人
+boliviano | adj,n | 玻利维亚的 / 玻利维亚人
+uruguayo | adj,n | 乌拉圭的 / 乌拉圭人
+paraguayo | adj,n | 巴拉圭的 / 巴拉圭人
+guatemalteco | adj,n | 危地马拉的 / 危地马拉人
+hondureño | adj,n | 洪都拉斯的 / 洪都拉斯人
+salvadoreño | adj,n | 萨尔瓦多的 / 萨尔瓦多人
+nicaragüense | adj,n | 尼加拉瓜的 / 尼加拉瓜人
+costarricense | adj,n | 哥斯达黎加的 / 哥斯达黎加人
+panameño | adj,n | 巴拿马的 / 巴拿马人
+dominicano | adj,n | 多米尼加的 / 多米尼加人
+puertorriqueño | adj,n | 波多黎各的 / 波多黎各人
+australiano | adj,n | 澳大利亚的 / 澳大利亚人
+belga | adj,n | 比利时的 / 比利时人
+suizo | adj,n | 瑞士的 / 瑞士人
+noruego | adj,n | 挪威的 / 挪威人 / 挪威语
+danés | adj,n | 丹麦的 / 丹麦人 / 丹麦语
+finlandés | adj,n | 芬兰的 / 芬兰人 / 芬兰语
+marroquí | adj,n | 摩洛哥的 / 摩洛哥人
+iraní | adj,n | 伊朗的 / 伊朗人
+vietnamita | adj,n | 越南的 / 越南人 / 越南语
+tailandés | adj,n | 泰国的 / 泰国人 / 泰语
+filipino | adj,n | 菲律宾的 / 菲律宾人
+indonesio | adj,n | 印度尼西亚的 / 印尼人
+bostezar | v | 打哈欠
+roncar | v | 打鼾，打呼噜
+desdoblar | v | 展开，打开（折叠的东西）
+desenvolver | v | 打开（包裹） / （-se）应付，处理
+desabrochar | v | 解开（扣子、带子）
+enchufar | v | 插上（电源） / （口语）走后门安排工作
+desenchufar | v | 拔掉（插头）
+empapar | v | 浸湿，湿透
+descolgar | v | 取下（挂着的东西） / 拿起（电话听筒）
+ketchup | n | 番茄酱
+bikini | n | 比基尼
+cactus | n:m | 仙人掌
+beige | adj,n:m | 米色的 / 米色
+hipótesis | n | 假设，假说
+monje | n | 僧侣，修道士 / 和尚
+atrevido | adj | 大胆的，勇敢的 / 冒失的
+carné | n | 证件，卡：carné de conducir 驾照
+familiarizar | v | （-se）熟悉，适应
+decorado | n | 舞台布景
+pica | n | 长矛 / （扑克）黑桃
+abecé | n | 字母表 / 基础知识
+pito | n | 哨子 / 汽车喇叭
+pis | n | （口语）尿：hacer pis 撒尿
+delta | n:m | 三角洲 / （希腊字母）δ
+consistente | adj | 坚实的，牢固的 / 有分量的 / consistente en 由…组成的
+buzón | n | 信箱，邮筒 / buzón de voz 语音信箱
+himno | n | 颂歌 / himno nacional 国歌
+caca | n | （儿语）便便 / 脏东西
+cacería | n | 打猎，狩猎
+alucinación | n | 幻觉
+dimisión | n | 辞职
+abstracto | adj | 抽象的
+caballería | n | 骑兵 / 坐骑
+espuma | n | 泡沫
+asimilar | v | 吸收，消化（知识等） / 同化
+pertenencia | n | 归属 / 财物（pertenencias）
+insertar | v | 插入，嵌入
+brote | n | 嫩芽 / （疾病的）暴发
+improvisar | v | 即兴发挥，临时准备
+parroquia | n | 教区，堂区
+telefonear | v | 打电话
+desencadenar | v | 引发，触发 / 释放
+sucesor | n | 继承人，接班人
+aludir | v | 提到，暗指
+desacuerdo | n | 分歧，意见不合
+enfurecer | v | 激怒 / （-se）大怒
+artillería | n | 炮兵 / 火炮
+carencia | n | 缺乏，缺少
+moción | n | 动议，提案
+depresivo | adj | 抑郁的
+tolerancia | n | 宽容 / 耐受性
+humillación | n | 羞辱，屈辱
+equivaler | v | 等于，相当于
+inmóvil | adj | 一动不动的，静止的
+acechar | v | 埋伏，窥伺
+moro | adj,n | 摩尔人的 / 摩尔人
+folleto | n | 小册子，宣传册
+corral | n | 畜栏，院子
+matanza | n | 屠杀 / 宰杀（牲畜）
+preventivo | adj | 预防的
+brotar | v | 发芽 / 涌出，冒出
+tope | n | 极限，顶点 / 挡块 / （墨西哥）减速带
+formidable | adj | 了不起的，极好的 / 巨大的
+delirio | n | 谵妄，胡言乱语 / 狂热
+monseñor | n | 阁下（对主教等的尊称）
+rebajar | v | 降低，减价 / （-se）降低身份
+escoria | n | 渣滓，败类 / 炉渣
+persuadir | v | 说服，劝说
+apestoso | adj | 臭的，发臭的
+expulsión | n | 驱逐，开除 / （足球）罚下
+alias | n,adv | 绰号，别名 / （副词）又名
+telescopio | n | 望远镜
+fraternidad | n | 兄弟情谊，博爱
+tango | n | 探戈
+complementario | adj | 补充的，互补的
+resistente | adj | 结实的，耐用的 / 有抵抗力的
+insuficiente | adj | 不足的，不够的
+riguroso | adj | 严格的，严谨的 / 严酷的
+corporativo | adj | 企业的，公司的
+prosperar | v | 繁荣，兴旺 / 成功
+reanudar | v | 恢复，重新开始
+hipócrita | adj,n | 虚伪的 / 伪君子
+cera | n | 蜡 / 蜡笔
+especulación | n | 猜测 / 投机
+espeso | adj | 浓的，稠的 / 茂密的
+recompensar | v | 奖赏，报答 / 补偿
+aflojar | v | 放松，松开 / 减弱
+fósil | n | 化石
+fidelidad | n | 忠诚，忠实 / 保真度
+extinción | n | 灭绝 / 熄灭

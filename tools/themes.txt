@@ -1,0 +1,129 @@
+# Everyday words by theme (1.3.5). tools/add_words.py adds the ones the dictionary doesn't have yet.
+# Word frequency lists come from film subtitles and miss many words of the home, the kitchen, the body …
+
+# kitchen, cooking
+sartén olla cazo cacerola cazuela tapa cuchara cucharita cucharón cuchillo tenedor palillos plato platillo bandeja fuente bol tazón taza vaso copa jarra jarrón botella termo tetera cafetera hervidor tostadora licuadora batidora exprimidor microondas horno hornillo estufa fogón cocina nevera refrigerador congelador lavavajillas lavaplatos fregadero grifo escurridor colador rallador abrelatas sacacorchos abrebotellas tabla rodillo espátula pinzas embudo mantel servilleta delantal guante paño trapo esponja estropajo detergente papel aluminio receta ingrediente cucharada pizca porción ración trozo rebanada rodaja loncha lata frasco bote tarro bolsa caja envase recipiente tupper cocinar guisar hervir freír asar hornear tostar cocer calentar enfriar congelar descongelar pelar picar cortar rallar batir mezclar remover revolver untar rellenar aliñar sazonar condimentar escurrir colar exprimir amasar derretir servir probar saborear masticar tragar morder sorber
+
+# food
+comida alimento desayuno almuerzo comida cena merienda tentempié aperitivo entrante postre menú plato pan barra bocadillo sándwich tostada galleta bizcocho pastel tarta magdalena churro rosquilla dona croqueta empanada tortilla taco burrito quesadilla tamal arepa paella sopa caldo puré guiso estofado ensalada arroz fideo fideos espagueti pasta macarrones harina levadura masa azúcar sal pimienta aceite vinagre mostaza mayonesa salsa kétchup miel mermelada mantequilla margarina queso yogur nata crema leche huevo yema clara tocino jamón chorizo salchicha salchichón embutido carne res ternera vaca cerdo cordero pollo pavo pato conejo filete chuleta costilla hamburguesa albóndiga pescado marisco atún salmón bacalao sardina merluza trucha gamba camarón langosta langostino cangrejo mejillón almeja ostra pulpo calamar sepia anchoa
+fruta manzana pera naranja mandarina limón lima plátano banana uva fresa frambuesa mora arándano cereza ciruela melocotón durazno albaricoque damasco higo kiwi mango papaya piña sandía melón coco granada guayaba maracuyá aguacate dátil pasa nuez almendra avellana cacahuete maní pistacho castaña aceituna
+verdura hortaliza legumbre tomate lechuga zanahoria cebolla ajo patata papa pepino pimiento chile berenjena calabacín calabaza espinaca col repollo coliflor brócoli apio rábano remolacha nabo puerro espárrago alcachofa champiñón seta hongo maíz elote guisante arveja judía frijol poroto garbanzo lenteja haba soja perejil cilantro albahaca orégano romero tomillo laurel menta canela clavo jengibre comino nuez moscada azafrán vainilla
+bebida agua zumo jugo refresco gaseosa batido café té infusión chocolate cacao leche cerveza vino champán sidra licor whisky ron tequila vodka coctel hielo cubito
+dulce caramelo chicle bombón golosina helado flan natillas gelatina turrón
+
+# taste, cooking adjectives
+dulce salado amargo ácido agrio picante sabroso delicioso rico soso insípido crujiente jugoso tierno duro blando grasiento fresco podrido maduro verde crudo cocido frito asado hervido tostado congelado caliente templado tibio frío helado lleno vacío hambriento sediento vegetariano vegano
+
+# house, rooms, furniture
+casa piso apartamento departamento vivienda hogar edificio chalé cabaña habitación cuarto dormitorio salón sala comedor cocina baño aseo despensa pasillo recibidor entrada vestíbulo escalera escalón ascensor sótano ático desván buhardilla garaje terraza balcón patio jardín huerto azotea tejado techo suelo piso pared muro puerta portón ventana persiana cortina cristal vidrio chimenea timbre cerradura llave pomo picaporte manija bisagra enchufe interruptor bombilla lámpara foco luz linterna vela
+mueble mesa silla sillón sofá banco taburete mecedora cama litera colchón almohada cojín sábana manta cobija edredón colcha funda armario ropero cómoda mesilla estante estantería librería cajón perchero percha espejo alfombra tapete cuadro marco florero maceta reloj despertador calendario cesta papelera cubo basura contenedor
+baño ducha bañera lavabo lavamanos inodoro retrete váter wáter toalla albornoz jabón champú gel acondicionador cepillo pasta dentífrico dientes hilo peine secador maquinilla cuchilla navaja desodorante perfume colonia crema maquillaje pintalabios esmalte pañuelo pañal compresa tampón algodón bastoncillo
+electrodoméstico lavadora secadora plancha aspiradora ventilador aire calefacción calentador radiador estufa televisor televisión tele mando radio altavoz enchufe cable pila batería cargador
+limpieza escoba recogedor fregona trapeador cubo balde plumero aspiradora detergente lejía cloro suavizante jabón esponja guantes basura reciclaje polvo mancha suciedad limpiar barrer fregar trapear aspirar lavar planchar tender doblar ordenar recoger tirar sacudir frotar secar colgar
+
+# tools, DIY, materials
+herramienta martillo clavo tornillo tuerca destornillador llave alicates tenaza sierra taladro broca lija pegamento cola cinta celo grapa grapadora tijeras tijera cuerda soga cadena gancho alambre tubo manguera escalera pala rastrillo azada carretilla cubo pincel brocha rodillo pintura barniz cemento ladrillo madera tabla viga hierro acero metal aluminio cobre plata oro plomo plástico vidrio cristal goma caucho papel cartón tela algodón lana seda cuero piel lino nailon piedra arena barro arcilla mármol hormigón
+arreglar reparar construir montar desmontar pintar clavar atornillar cortar serrar taladrar pegar lijar medir
+
+# body
+cuerpo cabeza cara rostro frente ceja pestaña párpado ojo oreja oído nariz boca labio diente muela lengua encía mejilla barbilla mentón mandíbula cuello garganta nuca hombro brazo codo muñeca mano dedo pulgar uña palma puño pecho seno espalda cintura cadera vientre barriga panza tripa ombligo estómago trasero nalga pierna muslo rodilla tobillo pie talón planta tobillo piel pelo cabello vello barba bigote calva hueso esqueleto cráneo columna costilla músculo sangre vena arteria corazón pulmón hígado riñón intestino cerebro nervio cerebro sudor lágrima saliva respiración aliento pulso
+peinado rizo trenza coleta flequillo
+
+# health
+salud enfermedad dolor fiebre tos resfriado gripe catarro estornudo alergia asma diabetes cáncer infarto herida corte quemadura moretón hematoma golpe fractura esguince cicatriz ampolla grano picor picazón mareo náusea vómito diarrea estreñimiento insomnio cansancio infección virus bacteria vacuna inyección pastilla píldora jarabe pomada crema venda vendaje tirita curita receta medicamento medicina farmacia hospital clínica consulta urgencias ambulancia camilla enfermero médico dentista cirujano operación cirugía análisis radiografía termómetro
+toser estornudar sangrar vomitar marearse doler curar sanar recetar vacunar operar desmayarse
+enfermo sano herido cansado agotado mareado resfriado embarazada
+
+# clothes, accessories
+ropa prenda camisa camiseta blusa jersey suéter sudadera chaqueta cazadora abrigo chubasquero impermeable chaleco traje vestido falda pantalón pantalones vaqueros jeans short bermudas pijama bata camisón uniforme ropa interior calzoncillos bragas sujetador calcetín calcetines media medias zapato zapatos zapatilla zapatillas sandalia chancla bota botas tacón cordón corbata pajarita cinturón tirante bufanda pañuelo guante gorro gorra sombrero visera bolsillo botón cremallera cierre manga cuello talla bolso bolsa mochila maleta cartera billetera monedero paraguas sombrilla gafas lentes anteojos reloj pulsera collar anillo pendiente arete broche joya
+vestirse desvestirse ponerse quitarse probarse abrocharse
+
+# personal care, daily routine
+despertarse levantarse ducharse bañarse lavarse afeitarse peinarse cepillarse maquillarse vestirse desayunar almorzar merendar cenar acostarse dormirse descansar madrugar
+
+# family, people
+familia pariente padre madre papá mamá hijo hija hermano hermana abuelo abuela nieto nieta tío tía primo prima sobrino sobrina suegro suegra yerno nuera cuñado cuñada esposo esposa marido mujer novio novia pareja bebé niño niña adolescente joven adulto anciano gemelo mellizo huérfano viudo padrino madrina ahijado vecino amigo compañero conocido desconocido extranjero
+
+# jobs
+profesión trabajo empleo oficio carpintero fontanero plomero electricista albañil pintor mecánico conductor chófer taxista camionero piloto azafata camarero mesero cocinero chef panadero carnicero pescadero frutero peluquero barbero cajero dependiente vendedor tendero comerciante agricultor granjero campesino pescador pastor jardinero cartero bombero policía soldado guardia vigilante portero conserje secretario recepcionista contable abogado juez notario médico enfermero dentista farmacéutico veterinario psicólogo profesor maestro director estudiante alumno científico investigador ingeniero arquitecto programador informático diseñador periodista fotógrafo escritor poeta actor actriz cantante músico bailarín artista escultor traductor intérprete guía empresario jefe empleado gerente funcionario
+
+# city, places, shops
+ciudad pueblo aldea barrio calle avenida plaza esquina acera bordillo semáforo paso cruce rotonda glorieta puente túnel carretera autopista camino sendero parque plaza jardín fuente estatua monumento edificio rascacielos ayuntamiento iglesia catedral templo mezquita museo biblioteca teatro cine estadio gimnasio piscina polideportivo escuela colegio instituto universidad guardería hospital farmacia comisaría cárcel prisión banco cajero oficina correos estación parada aeropuerto puerto gasolinera aparcamiento estacionamiento
+tienda supermercado mercado mercadillo panadería pastelería carnicería pescadería frutería verdulería librería papelería ferretería farmacia perfumería zapatería juguetería joyería floristería peluquería lavandería tintorería quiosco kiosco estanco centro comercial grandes almacenes restaurante bar cafetería taberna hotel hostal pensión albergue
+caja cola carrito cesta ticket recibo factura precio descuento oferta rebaja ganga cambio vuelta billete moneda tarjeta efectivo
+
+# transport, car
+transporte vehículo coche carro auto automóvil moto motocicleta bicicleta bici patinete autobús bus camión furgoneta taxi tren metro tranvía avión helicóptero barco bote velero lancha ferri crucero submarino cohete
+rueda neumático llanta volante freno acelerador embrague marcha motor capó maletero cajuela parachoques faro intermitente retrovisor parabrisas limpiaparabrisas cinturón asiento matrícula placa gasolina diésel gasóleo aceite batería
+conductor pasajero billete boleto pasaje andén vía vagón asiento salida llegada horario retraso escala equipaje maleta pasaporte visado aduana frontera embarque
+conducir manejar aparcar estacionar adelantar frenar acelerar arrancar repostar viajar volar aterrizar despegar embarcar
+
+# travel, holidays
+viaje vacaciones turismo turista excursión visita reserva alojamiento habitación recepción mapa plano guía brújula tienda campaña saco playa arena ola toalla bañador biquini protector bronceador sombrilla hamaca crema
+
+# nature, geography
+naturaleza tierra mundo planeta sol luna estrella cielo nube arcoíris paisaje montaña monte colina cerro valle llanura meseta volcán cueva roca piedra acantilado desierto selva jungla bosque prado campo pradera río arroyo lago laguna estanque mar océano costa playa orilla bahía golfo isla península cascada catarata fuente pantano charco ola marea
+clima tiempo temperatura sol lluvia llovizna nieve granizo niebla neblina bruma viento brisa tormenta trueno relámpago rayo huracán tornado tifón terremoto inundación sequía nube calor frío humedad hielo escarcha rocío arcoíris
+llover nevar granizar tronar soplar helar
+soleado nublado lluvioso nevado ventoso húmedo seco caluroso fresco despejado
+
+# plants
+planta árbol arbusto hierba césped flor rosa clavel tulipán girasol margarita lirio orquídea jazmín amapola violeta hoja rama tronco raíz semilla fruto tallo pétalo espina pino roble olivo palmera sauce abeto encina cactus bambú musgo helecho trigo cebada avena arroz caña
+regar plantar sembrar cosechar podar
+
+# animals
+animal mascota perro perrito cachorro gato gatito ratón rata hámster conejo tortuga pez pájaro loro canario periquito
+vaca toro buey ternero caballo yegua potro burro asno mula oveja cordero cabra cerdo puerco gallina gallo pollito pato ganso pavo
+león leona tigre leopardo jaguar pantera guepardo elefante jirafa cebra hipopótamo rinoceronte camello dromedario canguro koala panda oso mono gorila chimpancé lobo zorro ciervo venado alce jabalí ardilla erizo murciélago topo castor nutria mapache llama alpaca foca morsa
+ballena delfín tiburón pulpo medusa estrella cangrejo langosta gamba caracol almeja
+pájaro ave águila halcón buitre búho lechuza cuervo paloma gorrión golondrina gaviota pingüino avestruz flamenco cisne pavo loro colibrí cigüeña
+serpiente culebra lagarto lagartija cocodrilo caimán rana sapo dinosaurio dragón
+insecto mosca mosquito abeja avispa hormiga araña mariposa polilla cucaracha escarabajo grillo saltamontes libélula mariquita gusano lombriz pulga piojo garrapata caracol babosa
+pluma ala pico garra pata cola cuerno pelaje piel escama aleta nido huevo jaula colmena
+ladrar maullar morder picar
+
+# school, office
+escuela clase aula lección curso asignatura materia examen prueba deberes tarea nota calificación horario recreo pizarra tiza borrador rotulador marcador lápiz bolígrafo pluma goma sacapuntas regla compás calculadora cuaderno libreta libro diccionario mochila estuche carpeta archivador hoja papel folio sobre sello carta postal paquete tijeras pegamento clip chincheta grapadora agenda calendario
+matemáticas física química biología historia geografía literatura arte música idioma gramática vocabulario ortografía
+oficina despacho escritorio reunión informe documento contrato firma currículum entrevista sueldo salario nómina jubilación vacaciones contrato impresora fotocopiadora fotocopia escáner fax
+
+# technology
+ordenador computadora portátil laptop tableta móvil celular teléfono pantalla teclado ratón tecla botón cable enchufe cargador batería auricular audífono cascos altavoz micrófono cámara foto vídeo video internet red wifi correo mensaje contraseña usuario cuenta aplicación programa archivo carpeta descarga página web sitio enlace navegador buscador impresora memoria disco nube
+descargar subir instalar guardar borrar imprimir escanear navegar chatear teclear pulsar reiniciar conectar desconectar cargar
+
+# sports, free time
+deporte fútbol baloncesto básquetbol tenis voleibol béisbol golf natación ciclismo atletismo boxeo esquí surf yoga ajedrez gimnasia
+pelota balón raqueta red portería gol partido equipo jugador entrenador árbitro aficionado campeonato liga torneo carrera meta medalla trofeo marcador empate victoria derrota
+juego juguete muñeca peluche cometa columpio tobogán puzle rompecabezas dado carta naipe
+correr nadar saltar lanzar patear chutar entrenar ganar perder empatar marcar esquiar patinar bucear pescar cazar acampar escalar pasear
+pasatiempo afición ocio fiesta cumpleaños regalo invitación tarta vela globo disfraz
+
+# music, arts
+música canción melodía ritmo letra concierto orquesta banda coro instrumento guitarra piano violín violonchelo flauta trompeta saxofón tambor batería arpa acordeón micrófono
+arte pintura cuadro dibujo escultura estatua foto fotografía película serie novela cuento poema poesía obra teatro escenario actor público aplauso
+
+# colours, shapes, sizes
+color rojo azul verde amarillo naranja morado violeta rosa marrón café negro blanco gris beige dorado plateado celeste turquesa lila granate
+forma círculo cuadrado triángulo rectángulo óvalo esfera cubo línea punto curva ángulo borde centro esquina
+redondo cuadrado plano liso rugoso suave áspero puntiagudo afilado grueso delgado fino ancho estrecho alto bajo largo corto profundo hondo pesado ligero
+
+# time
+lunes martes miércoles jueves viernes sábado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre primavera verano otoño invierno madrugada mañana mediodía tarde noche medianoche fin semana quincena mes año década siglo milenio calendario fecha cumpleaños aniversario feriado festivo puente
+
+# feelings, character
+alegría tristeza miedo susto enfado rabia ira enojo vergüenza orgullo celos envidia sorpresa asco aburrimiento nervios ansiedad estrés calma paz cariño ternura nostalgia
+feliz contento alegre triste enfadado enojado preocupado nervioso tranquilo asustado sorprendido aburrido emocionado ilusionado orgulloso avergonzado celoso cansado harto
+simpático antipático amable educado maleducado grosero tímido extrovertido introvertido hablador callado generoso tacaño trabajador perezoso vago listo inteligente tonto torpe hábil gracioso divertido serio responsable puntual ordenado desordenado limpio sucio valiente cobarde honesto sincero mentiroso paciente impaciente optimista pesimista cariñoso
+
+# appearance
+guapo bonito lindo hermoso precioso feo alto bajo gordo delgado flaco rubio moreno pelirrojo canoso calvo joven viejo mayor fuerte débil
+
+# money, shopping
+dinero precio coste costo cuenta factura recibo ticket cambio vuelta moneda billete tarjeta efectivo ahorro préstamo deuda hipoteca alquiler impuesto propina descuento rebaja oferta ganga
+comprar vender pagar cobrar gastar ahorrar prestar deber alquilar devolver cambiar regatear
+
+# countries and nationalities (adjectives)
+chino japonés coreano español mexicano argentino chileno colombiano peruano venezolano cubano ecuatoriano boliviano uruguayo paraguayo guatemalteco hondureño salvadoreño nicaragüense costarricense panameño dominicano puertorriqueño estadounidense canadiense brasileño inglés británico francés alemán italiano portugués ruso indio árabe africano europeo asiático americano latinoamericano australiano holandés belga suizo sueco noruego danés finlandés griego turco polaco egipcio marroquí israelí iraní vietnamita tailandés filipino indonesio
+
+# common verbs of everyday life
+abrazar besar saludar despedirse presentar sonreír llorar gritar susurrar bostezar roncar soñar despertar respirar suspirar temblar sudar estornudar toser oler tocar sentir pesar medir contar sumar restar multiplicar dividir doblar desdoblar envolver desenvolver atar desatar abrochar desabrochar encender apagar enchufar desenchufar llenar vaciar verter derramar mojar empapar secar calentar enfriar hervir quemar romper arreglar pegar despegar empujar tirar arrastrar levantar bajar subir colgar descolgar apretar soltar agarrar coger tomar sostener lanzar atrapar esconder buscar encontrar perder olvidar recordar apuntar anotar subrayar borrar copiar pegar repasar

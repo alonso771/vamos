@@ -1,0 +1,283 @@
+taladro | n | 电钻，钻头
+broca | n | 钻头
+lija | n | 砂纸
+pegamento | n | 胶水
+celo | n | 热心，热忱 / （动物）发情 / （西班牙）透明胶带
+grapa | n | 订书钉 / 夹子
+grapadora | n | 订书机
+alambre | n | 铁丝，金属线
+manguera | n | 水管，软管
+rastrillo | n | 耙子
+azada | n | 锄头
+carretilla | n | 手推车，独轮车
+pincel | n | 画笔，毛笔
+brocha | n | 刷子，漆刷 / brocha de afeitar 剃须刷
+barniz | n | 清漆，亮光漆
+viga | n | 梁，横梁
+caucho | n | 橡胶 / （委内瑞拉）轮胎
+cartón | n | 纸板 / 纸箱
+lino | n | 亚麻 / 亚麻布
+nailon | n | 尼龙
+arcilla | n | 黏土
+mármol | n | 大理石
+hormigón | n | 混凝土
+desmontar | v | 拆卸，拆开 / 下马，下车
+atornillar | v | 拧（螺丝），用螺丝固定
+serrar | v | 锯，锯开
+taladrar | v | 钻孔，打眼
+lijar | v | 用砂纸打磨
+pestaña | n | 睫毛 / （网页、文件夹的）标签
+párpado | n | 眼皮，眼睑
+oído | n | 听觉 / 耳朵（内耳）：dolor de oído 耳朵疼
+muela | n | 臼齿，大牙 / muela del juicio 智齿
+encía | n | 牙龈
+barbilla | n | 下巴
+mentón | n | 下巴，颏
+mandíbula | n | 下颌，颌骨
+nuca | n | 后颈，脖子后面
+palma | n | 手掌 / 棕榈 / 鼓掌（palmas）
+barriga | n | 肚子
+panza | n | 大肚子，肚子
+ombligo | n | 肚脐
+nalga | n | 屁股（一边），臀部
+talón | n | 脚后跟 / 支票存根
+vello | n | 汗毛，体毛
+calva | n | 秃顶，秃处
+saliva | n | 唾液，口水
+peinado | n | 发型
+rizo | n | 卷发，发卷
+trenza | n | 辫子
+coleta | n | 马尾辫
+flequillo | n | 刘海
+tos | n | 咳嗽
+resfriado | n,adj | 感冒 / （形容词）感冒了的：estoy resfriado 我感冒了
+catarro | n | 感冒，伤风
+estornudo | n | 喷嚏
+alergia | n | 过敏
+asma | n | 哮喘
+diabetes | n | 糖尿病
+moretón | n | 瘀青，青紫块
+hematoma | n | 血肿，瘀伤
+esguince | n | 扭伤
+ampolla | n | 水泡 / 安瓿（小药瓶）
+picor | n | 痒
+picazón | n | 发痒，瘙痒
+mareo | n | 头晕 / 晕车，晕船
+náusea | n | 恶心，想吐
+diarrea | n | 腹泻，拉肚子
+estreñimiento | n | 便秘
+insomnio | n | 失眠
+jarabe | n | 糖浆 / jarabe para la tos 止咳糖浆
+pomada | n | 药膏
+vendaje | n | 绷带，包扎
+tirita | n | 创可贴（西班牙）
+curita | n | 创可贴（拉美）
+urgencias | n:f | 急诊室，急诊
+radiografía | n | X光片，X光检查
+termómetro | n | 温度计，体温计
+toser | v | 咳嗽
+estornudar | v | 打喷嚏
+marear | v | 使头晕 / （-se）头晕，晕车，晕船
+recetar | v | 开（药方）
+vacunar | v | 给…接种疫苗 / （-se）打疫苗
+mareado | adj | 头晕的 / 晕车的，晕船的
+jersey | n | 毛衣，套头衫（西班牙）
+sudadera | n | 卫衣，运动衫
+cazadora | n | 夹克，短外套（西班牙）
+chubasquero | n | 雨衣，防水外套
+impermeable | adj,n | 防水的 / （名词）雨衣
+jeans | n | 牛仔裤
+short | n | 短裤
+bermudas | n:f | 百慕大短裤，及膝短裤
+camisón | n | 睡裙
+calzoncillo | n | 男式内裤（多用复数 calzoncillos）
+bragas | n:f | 女式内裤（西班牙）
+sujetador | n | 胸罩，文胸（西班牙）
+media | n | 长筒袜（多用复数 medias） / 平均数
+sandalia | n | 凉鞋
+chancla | n | 人字拖，拖鞋
+tacón | n | 鞋跟 / 高跟鞋（tacones）
+pajarita | n | 领结 / 小纸鸟（折纸）
+tirante | n,adj | 背带（tirantes） / 肩带 / （形容词）紧张的，绷紧的
+bufanda | n | 围巾
+gorro | n | 帽子（无檐的），毛线帽
+visera | n | 帽舌，遮阳帽檐
+cremallera | n | 拉链（西班牙）
+paraguas | n | 雨伞
+sombrilla | n | 遮阳伞
+gafas | n:f | 眼镜 / gafas de sol 太阳镜
+lentes | n:m | 眼镜（拉美） / lentes de contacto 隐形眼镜
+anteojos | n:m | 眼镜（拉美）
+pulsera | n | 手镯，手链
+arete | n | 耳环（拉美）
+broche | n | 胸针 / 扣子，搭扣
+desvestir | v | 给…脱衣服 / （-se）脱衣服
+abrochar | v | 扣上，系上 / abrocharse el cinturón 系好安全带
+peinar | v | 梳头 / （-se）梳头
+cepillar | v | 刷 / （-se）刷：cepillarse los dientes 刷牙
+maquillar | v | 化妆 / （-se）给自己化妆
+merendar | v | 吃下午茶，吃点心
+madrugar | v | 早起
+prima | n | 奖金 / 保险费 / （primo 的阴性）堂/表姐妹
+mellizo | n,adj | 双胞胎（异卵） / （形容词）双胞胎的
+madrina | n | 教母 / 女傧相
+ahijado | n | 教子
+carpintero | n | 木匠 / 啄木鸟（pájaro carpintero）
+fontanero | n | 管道工，水管工（西班牙）
+plomero | n | 管道工，水管工（拉美）
+electricista | n | 电工
+albañil | n | 泥瓦匠，建筑工人
+camionero | n | 卡车司机
+azafata | n | 空姐 / 女接待员
+chef | n | 主厨，厨师长
+panadero | n | 面包师
+pescadero | n | 鱼贩
+frutero | n | 果盘 / 水果商
+peluquero | n | 理发师，美发师
+barbero | n | 理发师（男士）
+tendero | n | 店主，小店老板
+jardinero | n | 园丁
+cartero | n | 邮递员
+conserje | n | 门房，看门人 / 酒店礼宾
+recepcionista | n | 前台接待员
+contable | n,adj | 会计（西班牙） / （形容词）可数的
+notario | n | 公证人
+veterinario | n,adj | 兽医 / （形容词）兽医的
+programador | n | 程序员
+informático | n,adj | 电脑专家，IT 人员 / （形容词）计算机的，信息的
+escultor | n | 雕塑家
+traductor | n | 翻译，译者 / traductor automático 机器翻译
+bordillo | n | 马路牙子，路缘
+semáforo | n | 红绿灯
+rotonda | n | 环岛（交通）
+glorieta | n | 环岛 / 凉亭
+rascacielos | n | 摩天大楼
+iglesia | n | 教堂 / 教会
+mezquita | n | 清真寺
+polideportivo | n | 综合体育中心
+guardería | n | 托儿所，幼儿园
+correos | n:m | 邮局
+puerto | n | 港口 / 山口
+gasolinera | n | 加油站
+mercadillo | n | 集市，跳蚤市场
+panadería | n | 面包店
+pastelería | n | 糕点店
+carnicería | n | 肉店 / 大屠杀
+pescadería | n | 鱼店
+frutería | n | 水果店
+verdulería | n | 蔬菜店
+papelería | n | 文具店
+ferretería | n | 五金店
+perfumería | n | 香水店，化妆品店
+zapatería | n | 鞋店
+juguetería | n | 玩具店
+joyería | n | 珠宝店
+floristería | n | 花店
+peluquería | n | 理发店，美发店
+lavandería | n | 洗衣房，洗衣店
+tintorería | n | 干洗店
+quiosco | n | 报亭，售货亭
+kiosco | n | 报亭，售货亭
+estanco | n | 烟草店（西班牙）
+hostal | n | 小旅馆
+albergue | n | 青年旅舍，旅舍 / 收容所
+ticket | n | 小票，收据 / 票
+rebaja | n | 降价，减价 / las rebajas 打折季
+ganga | n | 便宜货，划算的东西
+auto | n | 汽车（拉美）
+motocicleta | n | 摩托车
+patinete | n | 滑板车
+tranvía | n | 有轨电车
+velero | n | 帆船
+lancha | n | 小艇，汽艇
+ferri | n | 渡轮
+llanta | n | 轮辋 / （拉美）轮胎
+acelerador | n | 油门 / 加速器
+embrague | n | 离合器
+capó | n | 引擎盖
+maletero | n | 后备箱（西班牙）
+cajuela | n | 后备箱（墨西哥）
+parachoques | n | 保险杠
+intermitente | n,adj | 转向灯 / （形容词）间歇的
+retrovisor | n | 后视镜
+parabrisas | n | 挡风玻璃
+limpiaparabrisas | n | 雨刮器
+diésel | n | 柴油
+gasóleo | n | 柴油
+andén | n | 站台
+visado | n | 签证（西班牙）
+embarque | n | 登机，上船 / tarjeta de embarque 登机牌
+repostar | v | 加油（给车） / 补充（物资）
+alojamiento | n | 住处，住宿
+brújula | n | 指南针
+bañador | n | 泳衣，泳裤（西班牙）
+bronceador | n:m | 防晒油，助晒油
+hamaca | n | 吊床 / 躺椅
+arcoíris | n | 彩虹
+llanura | n | 平原
+meseta | n | 高原
+acantilado | n | 悬崖，峭壁
+prado | n | 草地，牧场
+pradera | n | 草原
+estanque | n | 池塘
+cascada | n | 瀑布
+catarata | n | 大瀑布 / 白内障
+charco | n | 水坑
+llovizna | n | 毛毛雨
+granizo | n | 冰雹
+neblina | n | 薄雾
+bruma | n | 雾，薄雾（多指海上）
+relámpago | n | 闪电
+tornado | n | 龙卷风
+tifón | n | 台风
+inundación | n | 洪水，水灾
+sequía | n | 干旱
+escarcha | n | 霜
+rocío | n | 露水
+granizar | v | 下冰雹
+tronar | v | 打雷 / 轰鸣
+helar | v | 结冰，冻 / 冷冻
+soleado | adj | 晴朗的，阳光充足的
+nublado | adj | 多云的，阴天的
+lluvioso | adj | 多雨的
+ventoso | adj | 刮风的，多风的
+clavel | n | 康乃馨，石竹
+tulipán | n | 郁金香
+girasol | n | 向日葵
+margarita | n | 雏菊 / 玛格丽特（鸡尾酒）
+lirio | n | 百合 / 鸢尾
+orquídea | n | 兰花
+jazmín | n | 茉莉花
+amapola | n | 罂粟花，虞美人
+tallo | n | 茎，梗
+pétalo | n | 花瓣
+roble | n | 橡树
+olivo | n | 橄榄树
+palmera | n | 棕榈树，椰子树
+sauce | n | 柳树
+abeto | n | 冷杉
+encina | n | 圣栎（常绿橡树）
+bambú | n | 竹子
+musgo | n | 苔藓
+helecho | n | 蕨类
+cebada | n | 大麦
+avena | n | 燕麦
+regar | v | 浇水，灌溉
+cosechar | v | 收获，收割
+podar | v | 修剪（树枝）
+hámster | n | 仓鼠
+loro | n:m | 鹦鹉
+periquito | n | 虎皮鹦鹉
+buey | n | 公牛（阉割的），犍牛
+ternero | n | 小牛，牛犊
+yegua | n | 母马
+potro | n | 小马驹 / 跳马（体操器械）
+asno | n | 驴 / 笨蛋
+mula | n | 骡子
+puerco | n | 猪 / 猪肉（拉美）
+gallina | n | 母鸡 / （口语）胆小鬼
+pollito | n:m | 小鸡
+ganso | n:m | 鹅
+leopardo | n | 豹
+jaguar | n | 美洲豹
+pantera | n | 黑豹
