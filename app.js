@@ -15,6 +15,8 @@
   var FC_INTERVALS = [1, 2, 4, 8, 16, 32, 64, 96];     // the same for flash cards (1.3.4)
   var SESSION_SIZE = 10;
   var VERSION = '1.3.6';
+  /* 1.3.5: the motion of the app (cards, sheets, screens); off when the phone asks for less motion (Settings → Accessibility → Motion) */
+  var MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var KEY = 'frase-state-v1';
   var Native = window.FraseBridge || window.AndroidBridge || null;
   /* where it runs: the Android app (Java shell) or a browser / the web app on the Home Screen of an iPhone */
@@ -329,16 +331,33 @@
   /* ---------------- views ---------------- */
   var ui = { view: 'tabs', tab: 'practice', lib: { q: '', filter: 'all', open: dict() }, sess: null, sheet: null };
 
+  /* 1.3.5: a new screen (another tab, a session, a summary) comes in with a short motion; ENTER is true while it is drawn */
+  var lastView = '', ENTER = false;
   function render() {
     var app = $('#app'), keep = $('#scroll') ? $('#scroll').scrollTop : 0, sameTab = app.dataset.tab === ui.tab;
+    var key = ui.view === 'tabs' ? 'tabs:' + ui.tab : ui.view;
+    ENTER = MOTION && !!lastView && key !== lastView; lastView = key;
     document.body.dataset.view = ui.view;
-    if (ui.view === 'session') { app.innerHTML = sessionHTML(); app.dataset.tab = ''; afterSessionRender(); return; }
-    if (ui.view === 'summary') { app.innerHTML = summaryHTML(); app.dataset.tab = ''; return; }
-    if (ui.view === 'fc' || ui.view === 'fcsum') { app.innerHTML = ui.view === 'fc' ? fcSessionHTML() : fcSummaryHTML(); app.dataset.tab = ''; return; }
+    if (ui.view === 'session') { app.innerHTML = sessionHTML(); app.dataset.tab = ''; viewIn(app); afterSessionRender(); return; }
+    if (ui.view === 'summary') { app.innerHTML = summaryHTML(); app.dataset.tab = ''; viewIn(app); return; }
+    if (ui.view === 'fc') {          // the same card drawn again (starred, its dictionary data came): it keeps its scroll position
+      var at = FC.sess && fcCur() ? fcCur().id + (FC.sess.shown ? '+' : '-') : '', sc = $('.fc-scroll'), y = sc && FC.at === at ? sc.scrollTop : 0;
+      app.innerHTML = fcSessionHTML(); app.dataset.tab = ''; FC.at = at;
+      if (y && (sc = $('.fc-scroll'))) sc.scrollTop = y;
+      return;
+    }
+    if (ui.view === 'fcsum') { app.innerHTML = fcSummaryHTML(); app.dataset.tab = ''; viewIn(app); return; }
     var body = ui.tab === 'cards' && FC.has ? fcTabHTML() : ui.tab === 'starred' ? starredHTML() : ui.tab === 'failed' ? failedHTML() : ui.tab === 'library' ? libraryHTML() : practiceHTML();
     app.innerHTML = '<div class="tab-scroll" id="scroll">' + body + '</div>' + navHTML();
     app.dataset.tab = ui.tab;
     if (sameTab) $('#scroll').scrollTop = keep;
+    viewIn(app);
+  }
+  function viewIn(app) {
+    if (!ENTER) return;
+    var el = app.firstElementChild, on = $('.nav button.on .ni');
+    if (el) el.classList.add('view-in');
+    if (on) on.classList.add('pop');
   }
   function navHTML() {
     function b(tab, icon, label, n) {
@@ -464,10 +483,12 @@
   }
   function cur() { return ui.sess.items[ui.sess.i]; }
   function sessionHTML() {
-    var sess = ui.sess, s = cur();
+    var sess = ui.sess, s = cur(), pct = Math.round(100 * sess.i / sess.items.length), from = sess.bar == null || !MOTION ? pct : sess.bar;
+    var next = MOTION && sess.at != null && sess.at !== sess.i;        // 1.3.5: the next sentence slides in, the bar grows
+    sess.bar = pct; sess.at = sess.i;
     return '<div class="session"><div class="s-top"><button class="icon-btn" data-act="quit" aria-label="Close">' + IC.close + '</button>' +
-      '<div class="bar"><i style="width:' + Math.round(100 * sess.i / sess.items.length) + '%"></i></div><span class="count">' + (sess.i + 1) + '/' + sess.items.length + '</span></div>' +
-      '<div class="s-body"><h1>Translate this sentence into Spanish</h1><p class="s-q" lang="zh-CN">' + esc(s.zh) + '</p>' +
+      '<div class="bar"><i style="width:' + from + '%" data-w="' + pct + '"></i></div><span class="count">' + (sess.i + 1) + '/' + sess.items.length + '</span></div>' +
+      '<div class="s-body"><h1>Translate this sentence into Spanish</h1><p class="s-q' + (next ? ' q-in' : '') + '" lang="zh-CN">' + esc(s.zh) + '</p>' +
       '<textarea id="answer" lang="es" rows="2" placeholder="Type in Spanish" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea>' +
       accentBar('acc-bar', 'answer') +
       '<div class="hint" id="hint"></div></div>' +
@@ -475,7 +496,8 @@
       '<div class="result" id="result"></div></div>';
   }
   function afterSessionRender() {
-    var ta = $('#answer');
+    var ta = $('#answer'), bi = $('.bar i');
+    if (bi && bi.style.width !== bi.dataset.w + '%') requestAnimationFrame(function () { requestAnimationFrame(function () { bi.style.width = bi.dataset.w + '%'; }); });
     function grow() { ta.style.height = 'auto'; ta.style.height = Math.max(92, ta.scrollHeight) + 'px'; }
     ta.addEventListener('input', function () { $('#check').disabled = !ta.value.trim(); $('#hint').textContent = ''; grow(); });
     ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); doCheck(false); } });
@@ -522,7 +544,7 @@
   function showResult(animate) {
     var sess = ui.sess, s = cur(), res = sess.res, c = peek(s.id), el = $('#result'), keep = el.scrollTop;
     var head = sess.ok ? (res.overridden ? 'Counted as correct' : res.accent ? 'Correct – check the accents' : 'Correct!') : (res.gaveUp ? 'Here is the answer' : 'Not quite');
-    var h = '<div class="r-head"><span class="ic">' + (sess.ok ? IC.check : IC.close) + '</span>' + head + '</div>';
+    var h = '<div class="grip r-grip"></div><div class="r-head"><span class="ic">' + (sess.ok ? IC.check : IC.close) + '</span>' + head + '</div>';
     if (res.overridden) h += '<div class="r-label">Your answer</div><div class="r-yours" lang="es">' + esc(res.user) + '</div><div class="r-label">Correct answer</div>';
     else if (!sess.ok && !res.gaveUp) {
       h += '<div class="r-label">Your answer</div><div class="r-yours" lang="es">' + markedWords(res.marks && res.marks.a, 'u') + '</div>';
@@ -571,11 +593,11 @@
   function summaryHTML() {
     var r = ui.sess.results, ok = r.filter(function (x) { return x.ok; }).length, pct = r.length ? Math.round(100 * ok / r.length) : 0;
     var msg = pct === 100 ? 'Perfect session!' : pct >= 70 ? 'Nice work!' : pct >= 40 ? 'Good practice — keep going.' : 'Tough round. These will come back soon.';
-    return '<div class="summary"><div class="sum-scroll"><div class="ring" style="background:conic-gradient(var(--green) ' + pct + '%, var(--track) 0)"><div>' + ok + '/' + r.length + '</div></div>' +
+    return '<div class="summary' + (ENTER ? ' anim' : '') + '"><div class="sum-scroll"><div class="ring" style="--pct:' + pct + '"><div>' + ok + '/' + r.length + '</div></div>' +
       '<h1>Session complete</h1><p class="lead">' + msg + '</p>' + bkBannerHTML() +
-      r.map(function (x) {
+      r.map(function (x, i) {
         var s = byId[x.id], a = peek(x.id).arch;
-        return '<div class="sum-row ' + (x.ok ? 'ok' : 'bad') + '"><span class="dot">' + (x.ok ? IC.check : IC.close) + '</span><div class="row-main"><div class="row-q" lang="zh-CN">' + esc(s.zh) + '</div>' +
+        return '<div class="sum-row ' + (x.ok ? 'ok' : 'bad') + '" style="--i:' + Math.min(i, 12) + '"><span class="dot">' + (x.ok ? IC.check : IC.close) + '</span><div class="row-main"><div class="row-q" lang="zh-CN">' + esc(s.zh) + '</div>' +
           '<div class="row-a" lang="es">' + esc(s.es) + '</div><div class="when">' + (a ? 'archived' : 'again in ' + days(x.ivl)) + '</div></div>' +
           '<button class="star-btn' + (isStar(s) ? ' on' : '') + '" data-act="star" data-id="' + esc(s.id) + '" aria-label="Star">' + IC.star + '</button></div>';
       }).join('') + '</div><div class="sum-foot"><button class="btn ghost" data-act="home">Done</button><button class="btn" data-act="again">Practice again</button></div></div>';
@@ -783,7 +805,8 @@
      data/words/p<n>.m4a read by Piper for the words that have none), else the phone's Spanish voice. */
   var FC = { has: true, db: null, by: null, forms: null, state: 'none', wait: [], q: '', sess: null, audio: null,
     reveal: false,       // the starred list shows the meanings blurred until "Tap to unblur" (blurred again each time the tab opens)
-    clearAfter: false }; // a card was starred from the search: the search is emptied when its sheet closes
+    clearAfter: false,   // a card was starred from the search: the search is emptied when its sheet closes
+    anim: null, busy: false };   // 1.3.5: the motion of the next render ('enter', 'flip'); a card is flying off / flipping
   var FC_LIMIT = 60, FC_FRONT_KEY = 'frase-fc-front', LOOKUP_KEY = 'frase-lookup-used';
   var FC_POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', det: 'determiner', num: 'number', prep: 'preposition',
     conj: 'conjunction', interj: 'interjection', art: 'article', contr: 'contraction', prop: 'name' };
@@ -1308,6 +1331,7 @@
         '<div class="actions"><button class="btn ghost" data-act="close-sheet">Later</button><button class="btn" data-act="fc-study-all">' + IC.play + 'Study all ' + n + '</button></div>', 'fc-caught');
     }
     FC.sess = { queue: ids, total: ids.length, done: 0, shown: false, first: {}, order: ids.slice(), drop: {}, front: fcFront() };
+    FC.busy = false; FC.anim = 'enter';
     ui.view = 'fc'; closeSheet(); $('#toast').classList.remove('show'); render();
     fcLoad(function () { if (ui.view === 'fc' && FC.sess && FC.sess.shown) render(); });      // forms and examples on the back
   }
@@ -1317,19 +1341,28 @@
     var same = fcCards().filter(function (x) { return fcKey(x.w) === fcKey(k.w); });
     return same.length > 1 ? esc(fcPosText(k) || 'card ' + (same.indexOf(k) + 1) + ' of ' + same.length) : '';
   }
+  /* 1.3.5: the card is a card that follows the finger (see "things that follow the finger"): front = tap it or swipe it up,
+     back = swipe right (Remember) or left (Forgot); its content scrolls inside it. FC.anim plays once: 'enter' (a new card),
+     'flip' (the answer is shown). */
   function fcSessionHTML() {
-    var s = FC.sess, k = fcCur();
+    var s = FC.sess, k = fcCur(), anim = MOTION && FC.anim ? ' ' + FC.anim : '';
+    FC.anim = null;
     var top = '<div class="s-top fc-top"><button class="icon-btn" data-act="fc-quit" aria-label="Close">' + IC.close + '</button><div class="fc-count">' + Math.min(s.done + 1, s.total) + '/' + s.total + '</div><span class="icon-btn"></span></div>';
-    var foot = '<div class="s-foot"><button class="btn-check fc-show" data-act="fc-show">SHOW ANSWER</button></div></div>';
-    if (!s.shown && s.front === 'zh') return '<div class="session fc">' + top + '<div class="fc-front zh">' + (fcPosShort(k) ? '<div class="fc-pos">' + esc(fcPosHint(k)) + '</div>' : '') +
-      '<ol class="fc-senses fc-front-m' + (fcOn(k).length === 1 ? ' one' : '') + '" lang="zh-CN">' + fcOn(k).map(function (x) { return '<li><span>' + esc(fcMaskWord(x, k)) + '</span></li>'; }).join('') + '</ol></div>' +
-      '<p class="fc-ask">How do you say this in Spanish?</p>' + foot;
-    if (!s.shown) return '<div class="session fc">' + top + '<div class="fc-front"><div class="fc-word' + (fcDisplay(k).length > 13 ? ' long' : '') + '" lang="es">' + esc(fcDisplay(k)) + '</div><div class="fc-hint">' + fcHint(k) + '</div>' + fcSayBtn(k.w, 'xl') + '</div>' +
-      '<p class="fc-ask">What does this ' + (/\s/.test(k.w) ? 'phrase' : 'word') + ' mean?</p>' + foot;
-    return '<div class="session fc">' + top + '<div class="s-body fc-back">' +
+    var tap = '<div class="fc-tap">Tap or swipe up to see the answer</div>';
+    function front(inner, ask) {
+      return '<div class="session fc">' + top + '<div class="fc-stage"><div class="fc-card front' + anim + '" id="fc-card" data-act="fc-show"><div class="fc-scroll">' + inner + '</div>' + tap + '</div></div>' +
+        '<p class="fc-ask' + anim + '">' + ask + '</p><div class="s-foot fc-sfoot' + anim + '"><button class="btn-check fc-show" data-act="fc-show">SHOW ANSWER</button></div></div>';
+    }
+    if (!s.shown && s.front === 'zh') return front('<div class="fc-front zh">' + (fcPosShort(k) ? '<div class="fc-pos">' + esc(fcPosHint(k)) + '</div>' : '') +
+      '<ol class="fc-senses fc-front-m' + (fcOn(k).length === 1 ? ' one' : '') + '" lang="zh-CN">' + fcOn(k).map(function (x) { return '<li><span>' + esc(fcMaskWord(x, k)) + '</span></li>'; }).join('') + '</ol></div>',
+      'How do you say this in Spanish?');
+    if (!s.shown) return front('<div class="fc-front"><div class="fc-word' + (fcDisplay(k).length > 13 ? ' long' : '') + '" lang="es">' + esc(fcDisplay(k)) + '</div><div class="fc-hint">' + fcHint(k) + '</div>' + fcSayBtn(k.w, 'xl') + '</div>',
+      'What does this ' + (/\s/.test(k.w) ? 'phrase' : 'word') + ' mean?');
+    return '<div class="session fc">' + top + '<div class="fc-stage"><div class="fc-card back' + anim + '" id="fc-card"><div class="fc-scroll fc-back">' +
       fcHeadHTML(k, '<button class="star-btn lg' + (s.drop[k.id] ? '' : ' on') + '" data-act="fc-sess-star" aria-label="Starred">' + IC.star + '</button>') +
       (s.drop[k.id] ? '<div class="r-note">Unstarred – this card leaves your list when you go on.</div>' : '') + fcBodyHTML(k, null, true, true) + '</div>' +
-      '<div class="fc-foot"><div class="r-label">Show again in … days – when you tap Remember</div><div class="days">' +
+      '<div class="fc-stamp ok">Remember</div><div class="fc-stamp bad">Forgot</div></div></div>' +
+      '<div class="fc-foot' + anim + '"><div class="r-label">Show again in … days – when you remember</div><div class="days">' +
       FC_INTERVALS.map(function (d) { return '<button data-act="fc-ivl" data-d="' + d + '" class="' + (s.pick === d ? 'on' : '') + '">' + d + '</button>'; }).join('') + '</div>' +
       '<div class="fc-judge"><button class="forgot" data-act="fc-forgot">' + IC.close + '<span>Forgot</span></button><i></i><button class="remember" data-act="fc-remember">' + IC.check + '<span>Remember</span></button></div></div></div>';
   }
@@ -1342,6 +1375,7 @@
   function fcAnswer(ok) {
     var s = FC.sess, k = fcCur(); if (!s || !s.shown || !k) return;
     var id = k.id, first = !(id in s.first), t = today();
+    fcTipHide();
     if (first) { s.first[id] = ok; k.seen++; if (ok) k.ok++; else k.bad++; k.last = t; }
     if (ok) { var d = FC_INTERVALS.indexOf(s.pick) >= 0 ? s.pick : fcSuggest(k); k.ivl = d; k.due = t + d; k.run = s.first[id] === false ? 0 : (k.run || 0) + 1; }
     else if (first) { k.ivl = 1; k.due = t + 1; k.run = 0; }          // in case the session is left before it is remembered
@@ -1349,21 +1383,63 @@
     if (s.drop[id]) state.fc.cards = fcCards().filter(function (x) { return x.id !== id; });
     else if (!ok) s.queue.splice(Math.min(s.queue.length, 3 + Math.floor(Math.random() * 3)), 0, id);      // comes back a few cards later
     if (ok || s.drop[id]) s.done++;
+    FC.anim = 'enter';
     if (!s.queue.length) { ui.view = 'fcsum'; }
     save(); render();
     if (ui.view === 'fcsum') syncPush();
   }
+  /* the answer: the card turns over (tap on the card, swipe up, Show answer, Space) */
+  function fcShow() {
+    var s = FC.sess; if (!s || s.shown) return;
+    s.shown = true; s.pick = fcSuggest(fcCur()); FC.anim = 'flip'; render();
+    fcSwipeTip();
+  }
+  function fcReveal() {
+    var s = FC.sess, c = $('#fc-card'), v = $('.session.fc');
+    if (!s || s.shown || FC.busy) return;
+    if (!MOTION || !c) return fcShow();
+    FC.busy = true;
+    c.classList.remove('dragging', 'enter'); c.classList.add('flip-out'); c.style.transform = '';
+    if (v) v.classList.add('flipping');
+    setTimeout(function () { FC.busy = false; if (FC.sess === s && ui.view === 'fc') fcShow(); }, 170);
+  }
+  /* Remember / Forgot: the card flies off to the right / left (swipe, the buttons, → / ←), then the next card comes in */
+  function fcFling(ok) {
+    var s = FC.sess, c = $('#fc-card'), v = $('.session.fc');
+    if (!s || !s.shown || FC.busy) return;
+    if (!MOTION || !c) return fcAnswer(ok);
+    FC.busy = true;
+    c.classList.remove('dragging', 'flip'); c.classList.add('fling', ok ? 'to-ok' : 'to-bad');
+    c.style.setProperty('--p', ok ? 1 : -1);
+    c.style.transform = 'translate3d(' + (ok ? 1 : -1) * Math.round(window.innerWidth * 1.15) + 'px,' + Math.round(fcTY(c)) + 'px,0) rotate(' + (ok ? 16 : -16) + 'deg)';
+    if (v) v.classList.add('flinging');
+    setTimeout(function () { FC.busy = false; if (FC.sess === s && ui.view === 'fc') fcAnswer(ok); }, 250);
+  }
+  function fcTY(el) {        // where the card is now (up/down), so that it flies off from there
+    var M = window.DOMMatrix || window.WebKitCSSMatrix, t = getComputedStyle(el).transform;
+    try { return t && t !== 'none' && M ? new M(t).m42 : 0; } catch (e) { return 0; }
+  }
+  /* the first two times the answer side shows: how to swipe (not again once a card was swiped) */
+  var SWIPE_TIP_KEY = 'vamos-swipe-tip';
+  function fcSwipeTip() {
+    var n = 0; try { n = +localStorage.getItem(SWIPE_TIP_KEY) || 0; } catch (e) { }
+    if (n >= 2) return;
+    try { localStorage.setItem(SWIPE_TIP_KEY, String(n + 1)); } catch (e) { }
+    setTimeout(function () { if (ui.view === 'fc' && FC.sess && FC.sess.shown && !ui.sheet) toast(SWIPE_TIP); }, 500);
+  }
+  var SWIPE_TIP = 'Tip: swipe the card → Remember, ← Forgot';
+  function fcTipHide() { var t = $('#toast'); if (t.textContent === SWIPE_TIP) t.classList.remove('show'); }
   function fcSummaryHTML() {
     var s = FC.sess, ids = s.order.filter(function (id) { return id in s.first && fcById(id); }), ok = ids.filter(function (id) { return s.first[id]; }).length, pct = ids.length ? Math.round(100 * ok / ids.length) : 0;
-    return '<div class="summary"><div class="sum-scroll"><div class="ring" style="background:conic-gradient(var(--green) ' + pct + '%, var(--track) 0)"><div>' + ok + '/' + ids.length + '</div></div>' +
+    return '<div class="summary' + (ENTER ? ' anim' : '') + '"><div class="sum-scroll"><div class="ring" style="--pct:' + pct + '"><div>' + ok + '/' + ids.length + '</div></div>' +
       '<h1>Flash cards done</h1><p class="lead">' + (ok === ids.length ? 'You remembered every card.' : 'Remembered at the first try: ' + ok + ' of ' + ids.length + '.') + '</p>' +
-      ids.map(function (id) {
+      ids.map(function (id, i) {
         var k = fcById(id); if (!k) return '';
-        return '<div class="sum-row ' + (s.first[id] ? 'ok' : 'bad') + '"><span class="dot">' + (s.first[id] ? IC.check : IC.close) + '</span><div class="row-main"><div class="row-a" lang="es" style="margin-top:0">' + esc(fcDisplay(k)) + '</div>' +
+        return '<div class="sum-row ' + (s.first[id] ? 'ok' : 'bad') + '" style="--i:' + Math.min(i, 12) + '"><span class="dot">' + (s.first[id] ? IC.check : IC.close) + '</span><div class="row-main"><div class="row-a" lang="es" style="margin-top:0">' + esc(fcDisplay(k)) + '</div>' +
           '<div class="row-q sm" lang="zh-CN">' + esc(fcOn(k).slice(0, 3).join('；')) + '</div><div class="fc-again">' + fcWhen(k) + '</div></div></div>';
       }).join('') + '</div><div class="sum-foot"><button class="btn ghost" data-act="fc-home">Done</button><button class="btn" data-act="fc-study">Study again</button></div></div>';
   }
-  function fcHome() { ui.view = 'tabs'; ui.tab = 'cards'; FC.sess = null; FC.reveal = false; closeSheet(); render(); syncPush(); }
+  function fcHome() { ui.view = 'tabs'; ui.tab = 'cards'; FC.sess = null; FC.reveal = false; FC.busy = false; closeSheet(); render(); syncPush(); }
   function fcListRefresh() { var l = $('#fc-list'); if (l) l.innerHTML = fcListHTML(); var sub = $('.tab-scroll .sub'); if (sub && ui.tab === 'cards') sub.textContent = fcCountText(fcCards().length); }
   var FC_ACT = {
     'fc-say': function (el) { fcSay(el.dataset.w); },
@@ -1408,9 +1484,9 @@
       state.fc.front = f; save(); FC.reveal = false; render();
       toast(f === 'zh' ? 'Cards now show the Chinese meaning first – you say the Spanish word.' : 'Cards now show the Spanish word first – you say what it means.');
     },
-    'fc-show': function () { if (FC.sess && !FC.sess.shown) { FC.sess.shown = true; FC.sess.pick = fcSuggest(fcCur()); render(); var b = $('.fc-back'); if (b) b.scrollTop = 0; } },
-    'fc-forgot': function () { fcAnswer(false); },
-    'fc-remember': function () { fcAnswer(true); },
+    'fc-show': function () { fcReveal(); },
+    'fc-forgot': function () { fcFling(false); },
+    'fc-remember': function () { fcFling(true); },
     'fc-sess-star': function () { var s = FC.sess, k = fcCur(); if (!k) return; if (s.drop[k.id]) delete s.drop[k.id]; else s.drop[k.id] = 1; render(); },
     'fc-quit': fcHome,
     'fc-home': fcHome,
@@ -1420,20 +1496,148 @@
     if (ui.view !== 'fc' || ui.sheet || !FC.sess || e.ctrlKey || e.altKey || e.metaKey) return;
     var k = e.key, c = fcCur(); if (!c) return;
     if (k === 's' || k === 'S') { fcSay(c.w); e.preventDefault(); }
-    else if (!FC.sess.shown) { if (k === ' ' || k === 'Enter') { FC_ACT['fc-show'](); e.preventDefault(); } }
-    else if (k === 'ArrowLeft' || k === '1') { fcAnswer(false); e.preventDefault(); }
-    else if (k === 'ArrowRight' || k === '2') { fcAnswer(true); e.preventDefault(); }
+    else if (!FC.sess.shown) { if (k === ' ' || k === 'Enter') { fcReveal(); e.preventDefault(); } }
+    else if (k === 'ArrowLeft' || k === '1') { fcFling(false); e.preventDefault(); }
+    else if (k === 'ArrowRight' || k === '2') { fcFling(true); e.preventDefault(); }
   });
 
   /* ---------------- sheets, toast ---------------- */
   function openSheet(html, name) {
     ui.sheet = name || 'sheet';
+    sheetGone();
     $('#sheet-root').innerHTML = '<div class="backdrop" data-act="backdrop"><div class="sheet"><div class="grip"></div>' + html + '</div></div>';
   }
   function closeSheet() {
-    ui.sheet = null; $('#sheet-root').innerHTML = '';
+    var b = $('#sheet-root .backdrop');
+    ui.sheet = null;
+    if (b && MOTION) sheetLeave(b);
+    $('#sheet-root').innerHTML = '';
     if (FC.clearAfter) { FC.clearAfter = false; if (FC.q && ui.view === 'tabs' && ui.tab === 'cards') { FC.q = ''; render(); } }   // a card was starred from the search
   }
+  /* 1.3.5: a closed sheet slides down (from where the finger left it) instead of vanishing. It is moved out of #sheet-root,
+     without its ids and actions, so nothing finds or taps it while it goes; a sheet that opens meanwhile removes it at once. */
+  function sheetLeave(b) {
+    b.classList.add('leaving'); b.removeAttribute('data-act');
+    Array.prototype.forEach.call(b.querySelectorAll('[id], [data-act]'), function (x) { x.removeAttribute('id'); x.removeAttribute('data-act'); });
+    document.body.appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 300);
+  }
+  function sheetGone() { Array.prototype.forEach.call(document.querySelectorAll('.backdrop.leaving'), function (b) { if (b.parentNode) b.parentNode.removeChild(b); }); }
+
+  /* ---------------- things that follow the finger (1.3.5) ----------------
+     Up to 1.3.4 the app answered taps only: a finger sliding on a flash card, a sheet or the result of a sentence moved
+     nothing (unless there was more to scroll). Now:
+     - flash cards: the card follows the finger. Front: tap it or swipe it up → the answer. Back: swipe it right → Remember,
+       left → Forgot (it flies off; the buttons and the arrow keys fly it off too); up and down it scrolls, and stretches
+       and springs back at the ends, also when it is too short to scroll;
+     - sheets: pull one down to close it (anywhere on it while it is scrolled to the top);
+     - the result of a sentence: pull it down to see the sentence and your answer behind it; tap it or pull it up again.
+     Touch events with a non-passive touchmove: the browser keeps its own scrolling, and only a drag it would not use
+     (sideways, or towards an end the content has already reached) is taken over. A mouse drags the same on a computer. */
+  var drag = null, dragDone = 0, lastTouch = 0;
+  function rubber(d, dim) { var a = Math.abs(d); return (d < 0 ? -1 : 1) * (1 - 1 / (a * 0.55 / dim + 1)) * dim; }     // the iPhone's stretch at an end
+  function scrollsToward(el, dy) {        // dy > 0: the finger goes down, so the content would show what is above
+    var max = el.scrollHeight - el.clientHeight;
+    return max > 1 && (dy > 0 ? el.scrollTop > 0 : el.scrollTop < max - 1);
+  }
+  function dragStart(x, y, target) {
+    drag = null;
+    var t = target && target.nodeType === 1 ? target : target && target.parentNode, el, kind;
+    if (!t || !t.closest || t.closest('input, textarea, select, .acc-bar')) return;
+    if ((el = t.closest('#sheet-root .sheet'))) kind = 'sheet';
+    else if (ui.view === 'session' && (el = t.closest('.result.show'))) kind = 'result';
+    else if (ui.view === 'fc' && FC.sess && !FC.busy && (el = t.closest('#fc-card'))) kind = 'card';
+    else return;
+    drag = { kind: kind, el: el, sc: kind === 'card' ? el.querySelector('.fc-scroll') : el, x0: x, y0: y, x: x, y: y, axis: null, pts: [[x, y, Date.now()]],
+      w: el.offsetWidth || 1, h: el.offsetHeight || 1, peek: kind === 'result' && el.classList.contains('peek') };
+    drag.base = drag.peek ? fcTY(el) : 0;
+  }
+  function dragMove(x, y, e) {
+    var d = drag; if (!d) return;
+    d.x = x; d.y = y; d.pts.push([x, y, Date.now()]); if (d.pts.length > 8) d.pts.shift();
+    if (!d.axis) {
+      var dx = x - d.x0, dy = y - d.y0, side = Math.abs(dx) > Math.abs(dy);
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;          // (decided early: the iPhone starts its own scrolling at about 10 px)
+      if (side ? d.kind !== 'card' : !d.peek && d.sc && scrollsToward(d.sc, dy)) { drag = null; return; }    // the browser scrolls (or there is nothing to do)
+      if (e && e.cancelable === false) { drag = null; return; }        // the browser has already started to scroll
+      d.axis = side ? 'x' : 'y'; d.x0 = x; d.y0 = y;                     // (the first pixels are the slop, as with scrolling)
+      d.el.classList.add('dragging'); if (d.kind === 'sheet') d.el.parentNode.classList.add('dragging');
+    }
+    if (e && e.cancelable) e.preventDefault();
+    dragShow(d, x - d.x0, y - d.y0);
+  }
+  function dragShow(d, dx, dy) {
+    var st = d.el.style;
+    if (d.kind === 'card') {
+      var back = FC.sess && FC.sess.shown;
+      if (d.axis === 'x') {
+        var tx = back ? dx : rubber(dx, d.w);                 // the front only stretches sideways
+        st.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0) rotate(' + (tx / d.w * 9).toFixed(2) + 'deg)';
+        if (back) st.setProperty('--p', Math.max(-1, Math.min(1, tx / (d.w * 0.3))).toFixed(3));
+      } else st.transform = 'translate3d(0,' + rubber(dy, d.h).toFixed(1) + 'px,0)';
+    } else {
+      var y = d.base + dy, ty = y > 0 ? y : rubber(y, d.h);    // down: with the finger; up, past the open place: stretches
+      st.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+      if (d.kind === 'sheet') d.el.parentNode.style.setProperty('--dim', Math.max(0, 1 - ty / d.h).toFixed(3));
+    }
+  }
+  function dragSpeed(d) {                 // px per ms over the last 100 ms (0 when the finger stopped before it let go)
+    var p = d.pts, a = p[p.length - 1], b = a;
+    if (Date.now() - a[2] > 90) return { x: 0, y: 0 };
+    for (var i = p.length - 1; i >= 0 && a[2] - p[i][2] <= 100; i--) b = p[i];
+    var dt = a[2] - b[2];
+    return dt > 0 ? { x: (a[0] - b[0]) / dt, y: (a[1] - b[1]) / dt } : { x: 0, y: 0 };
+  }
+  function dragEnd(cancel) {
+    var d = drag; drag = null;
+    if (!d || !d.axis) return;
+    dragDone = Date.now();                // the click the browser may still send is not a tap
+    var el = d.el, dx = d.x - d.x0, dy = d.y - d.y0, v = dragSpeed(d);
+    el.classList.remove('dragging'); if (d.kind === 'sheet' && el.parentNode) el.parentNode.classList.remove('dragging');
+    if (d.kind === 'card') {
+      var back = FC.sess && FC.sess.shown;
+      if (!cancel && back && d.axis === 'x' && (Math.abs(dx) > d.w * 0.3 || (Math.abs(v.x) > 0.45 && Math.abs(dx) > 30 && v.x * dx > 0))) {
+        try { localStorage.setItem(SWIPE_TIP_KEY, '9'); } catch (e) { }
+        return fcFling(dx > 0);
+      }
+      if (!cancel && !back && d.axis === 'y' && (dy < -70 || (v.y < -0.45 && dy < -24))) return fcReveal();
+      el.style.transform = ''; el.style.removeProperty('--p');
+    } else if (d.kind === 'sheet') {
+      if (!cancel && (dy > Math.min(140, d.h * 0.3) || (v.y > 0.5 && dy > 24))) return closeSheet();
+      el.style.transform = ''; el.parentNode.style.removeProperty('--dim');
+    } else {
+      var peek = cancel ? d.peek : d.peek ? !(dy < -50 || v.y < -0.35) : dy > 90 || (v.y > 0.5 && dy > 24);
+      el.style.transform = ''; resultPeek(el, peek);
+    }
+  }
+  /* the result pulled down: only its head shows, the sentence and the answer are seen behind it */
+  function resultPeek(el, on) {
+    if (on && !el.classList.contains('peek')) el.scrollTop = 0;
+    el.classList.toggle('peek', on);
+  }
+  document.addEventListener('touchstart', function (e) {
+    lastTouch = Date.now();
+    if (e.touches.length !== 1) { if (drag) dragEnd(true); return; }    // a second finger: not a drag
+    dragStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    if (e.touches.length !== 1) return dragEnd(true);
+    dragMove(e.touches[0].clientX, e.touches[0].clientY, e);
+  }, { passive: false });
+  document.addEventListener('touchend', function () { lastTouch = Date.now(); if (drag) dragEnd(false); }, { passive: true });
+  document.addEventListener('touchcancel', function () { lastTouch = Date.now(); if (drag) dragEnd(true); }, { passive: true });
+  document.addEventListener('mousedown', function (e) { if (!e.button && Date.now() - lastTouch > 800) dragStart(e.clientX, e.clientY, e.target); });
+  document.addEventListener('mousemove', function (e) { if (drag && Date.now() - lastTouch > 800) dragMove(e.clientX, e.clientY, e); });
+  document.addEventListener('mouseup', function () { if (drag && Date.now() - lastTouch > 800) dragEnd(false); });
+  document.addEventListener('click', function (e) {
+    if (Date.now() - dragDone < 300) { e.stopPropagation(); e.preventDefault(); return; }     // the end of a drag, not a tap
+    var r = e.target.closest && e.target.closest('.result.peek');
+    if (r) { e.stopPropagation(); e.preventDefault(); resultPeek(r, false); }              // a tap on the pulled-down result brings it back
+  }, true);
+  document.addEventListener('animationend', function (e) {            // the card can be dragged at once after it came in / turned over
+    if (e.target.id === 'fc-card') e.target.classList.remove('enter', 'flip');
+  });
   var toastTimer;
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
 
