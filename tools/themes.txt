@@ -1,4 +1,4 @@
-# Everyday words by theme (1.3.5). tools/add_words.py adds the ones the dictionary doesn't have yet.
+# Everyday words by theme (1.3.6). tools/add_words.py adds the ones the dictionary doesn't have yet.
 # Word frequency lists come from film subtitles and miss many words of the home, the kitchen, the body …
 
 # kitchen, cooking

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds the words of tools/words/*.txt to data/dict.js (1.3.5).
+"""Adds the words of tools/words/*.txt to data/dict.js (1.3.6).
 
 The web repo has no tools/build_dict.py (it is in the Android project), so this script works on data/dict.js itself:
 the rows already there stay as they are, the new ones are inserted by frequency.
@@ -7,8 +7,8 @@ the rows already there stay as they are, the new ones are inserted by frequency.
   python3 tools/add_words.py SPANISH_DATA VERBECC_DIR [--show] [--fem] [--write]
 
 Without --write it only checks (and --show prints the new rows, --fem the nouns given a feminine form).
-Words already in dict.js are skipped, so new files can be added later; to rebuild 1.3.5 from scratch, start from the
-1.3.4 dict.js (git show 051466f:data/dict.js > data/dict.js). The 1.3.5 run also put the accent on the imperative of the
+Words already in dict.js are skipped, so new files can be added later; to rebuild 1.3.6 from scratch, start from the
+1.3.4 dict.js (git show 051466f:data/dict.js > data/dict.js). The 1.3.6 run also put the accent on the imperative of the
 compounds of tener, venir and ver that 1.1 had left without it (detén, convén, prevé).
 
 SPANISH_DATA  a clone of github.com/doozan/spanish_data (es-en.data, es_allforms.csv, frequency.csv; CC BY-SA)

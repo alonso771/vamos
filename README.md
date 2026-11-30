@@ -20,7 +20,7 @@ This folder is the iPhone version: a web app that you put on the Home Screen. It
 Optional:
 - **AI tutor**: in Vamos tap the gear → **AI tutor (DeepSeek)**. The sheet links to the DeepSeek page where you create an API key; paste it there. DeepSeek is the tutor, with the model `deepseek-flash` by default (`deepseek-v4-pro` can be chosen). The key stays on the iPhone.
 - **Flash cards come back after the days you choose** (1.3.4), like sentences: on the back of a card pick 1, 2, 4, 8, 16, 32, 64 or 96 days and tap *Remember* (the next step is pre-selected: a new card 1, then 2, 4, 8 …; 1 if you forgot it earlier in the session). *Forgot* brings it back later in the session and tomorrow. *Study* shows only the cards that are due; when none are, you can still study them all.
-- **Sound** (1.3.2): words play recordings of native speakers (Lingua Libre, 4,534 words) and the 673 sentences of the app play recordings made with the Piper voice “claude” (Mexico). They are heard in silent mode too. They come from the internet, unless you save them all on the iPhone: gear → **Offline recordings** → Download (about 30 MB). Your own sentences, and words without a recording, are read by the iPhone's own Spanish voice, which the silent switch mutes. For a clearer voice: Settings → Accessibility → Read & Speak → Voices → Spanish → download an *Enhanced* or *Premium* voice (for example Paulina); the gear lets you choose Latin America or Spain.
+- **Sound** (1.3.2, 1.3.6): words play recordings of native speakers (Lingua Libre, 4,534 words); the other dictionary words (1.3.6) and the 673 sentences of the app play recordings made with the Piper voice “claude” (Mexico). They are heard in silent mode too. They come from the internet, unless you save them all on the iPhone: gear → **Offline recordings** → Download (about 55 MB). Your own sentences, and cards you write yourself, are read by the iPhone's own Spanish voice, which the silent switch mutes. For a clearer voice: Settings → Accessibility → Read & Speak → Voices → Spanish → download an *Enhanced* or *Premium* voice (for example Paulina); the gear lets you choose Latin America or Spain.
 
 ## Backups
 
@@ -42,6 +42,6 @@ Upload the changed files to the same repository again (Add file → Upload files
 - The app works without internet after the first start. Only the AI tutor needs internet; it sends the Chinese sentence, the correct answer and your answer to `api.deepseek.com`.
 - Every repository of one GitHub account shares the same web address (`YOUR-NAME.github.io`) and therefore the same browser storage. Do not put pages from other people under the same account.
 - Files: `index.html`, `web.js`, `web.css`, `sw.js` (offline copy), `manifest.webmanifest` and `icons/` are the web-app parts; `app.js`, `check.js`, `online.js`, `styles.css` and `data/` are the same as in the Android app.
-- `tools/` is not part of the app: the word lists and scripts that added the 1.3.5 words to `data/dict.js` (see PROGRESS.md).
+- `tools/` is not part of the app: the word lists and scripts that added the 1.3.6 words to `data/dict.js` (see PROGRESS.md).
 
 Sources of the content and licences: in the app, gear → About and credits. The dictionary data comes from doozan/spanish_data (CC BY-SA).

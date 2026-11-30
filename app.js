@@ -14,7 +14,7 @@
   var INTERVALS = [1, 5, 10, 15, 20, 30, 60, 90];      // "show again in N days" choices
   var FC_INTERVALS = [1, 2, 4, 8, 16, 32, 64, 96];     // the same for flash cards (1.3.4)
   var SESSION_SIZE = 10;
-  var VERSION = '1.3.5';
+  var VERSION = '1.3.6';
   var KEY = 'frase-state-v1';
   var Native = window.FraseBridge || window.AndroidBridge || null;
   /* where it runs: the Android app (Java shell) or a browser / the web app on the Home Screen of an iPhone */
@@ -773,13 +773,14 @@
   };
 
   /* ---------------- flash cards: Spanish words with their meanings in Chinese ----------------
-     Dictionary: data/dict.js (about 10,500 words, most common first; tools/build_dict.py from dict/es_zh.txt, and 1.3.5's
+     Dictionary: data/dict.js (about 10,500 words, most common first; tools/build_dict.py from dict/es_zh.txt, and 1.3.6's
      everyday words from tools/words/*.txt added by tools/add_words.py), loaded the
      first time it is needed. Rows: word, part of speech, gender / feminine, meanings, forms, conjugation (verbs).
      A starred card is a copy (word, part of speech, gender, meanings) kept in the progress, so studying needs no
      dictionary, the backup file carries the cards, and a card can be edited or written by hand.
      k = "word|pos" for a dictionary word, "" for a card written by the user.
-     Sound: the word's own recording (data/words/<n>.ogg from Lingua Libre, index data/words.js), else the phone's Spanish voice. */
+     Sound: the word's own recording (data/words/<n>.ogg from Lingua Libre, index data/words.js; in the web app since 1.3.6 also
+     data/words/p<n>.m4a read by Piper for the words that have none), else the phone's Spanish voice. */
   var FC = { has: true, db: null, by: null, forms: null, state: 'none', wait: [], q: '', sess: null, audio: null,
     reveal: false,       // the starred list shows the meanings blurred until "Tap to unblur" (blurred again each time the tab opens)
     clearAfter: false }; // a card was starred from the search: the search is emptied when its sheet closes
@@ -1504,7 +1505,7 @@
   }
   /* backup, voice, AI tutor, backup file in Drive (Android), credits: reached with the gear on the Practice and Library tabs */
   /* ---------------- offline recordings (web app 1.3.3) ----------------
-     Preferences → Offline recordings saves every recording (words + the app's sentences, about 30 MB) in the cache
+     Preferences → Offline recordings saves every recording (words + the app's sentences, about 55 MB since 1.3.6) in the cache
      'vamos-rec-v1'. Once all are saved, the app asks for them with ?off=1 and sw.js answers from that cache (in parts: Safari
      asks for byte ranges). Without the mark they come from the network, as in 1.3.2. A copy that the iPhone removed or
      that misses new files is found at the start, and the mark is dropped until Download is tapped again. */
@@ -1534,12 +1535,12 @@
     if (REC.run) return REC.stop ? 'Stopping…' : 'Downloading… ' + REC.done.toLocaleString('en') + ' of ' + REC.total.toLocaleString('en');
     if (recDone()) return 'Saved on this ' + DEVICE + ': they play without internet';
     if (REC.done) return REC.done.toLocaleString('en') + ' of ' + REC.total.toLocaleString('en') + ' saved · tap to finish';
-    return 'Download them (about 30 MB) to use them without internet';
+    return 'Download them (about 55 MB) to use them without internet';
   }
   function recSheet() {
     var pct = REC.total ? Math.round(REC.done * 100 / REC.total) : 0, done = recDone();
     var h = '<h3>Offline recordings</h3>' +
-      '<p>Words and the sentences of the app play recordings (heard in silent mode too). They come from the internet each time, unless they are saved on this ' + DEVICE + '. Save them all once, about 30 MB, and they play without internet as well.</p>' +
+      '<p>Words and the sentences of the app play recordings (heard in silent mode too). They come from the internet each time, unless they are saved on this ' + DEVICE + '. Save them all once, about 55 MB, and they play without internet as well.</p>' +
       '<div class="bk-state rec-state ' + (done ? 'ok' : REC.done ? 'warn' : '') + '">' + (done ? IC.check || IC.download : IC.download) + '<span><b>' +
       (REC.run ? 'Downloading… ' + pct + '%' : done ? 'All recordings saved' : REC.done ? 'Partly saved' : 'Not saved') + '</b><small>' + esc(REC.run ? REC.done.toLocaleString('en') + ' of ' + REC.total.toLocaleString('en') + ' recordings' : recLine()) + '</small>' +
       (REC.run || (REC.done && !done) ? '<div class="bar rec-bar"><i style="width:' + pct + '%"></i></div>' : '') + '</span></div>' +
@@ -1622,10 +1623,10 @@
   function creditsSheet() {
     fcWordAudio(function () {
       openSheet('<h3>Vamos ' + VERSION + (WEB ? ' · web app' : '') + '</h3><p>Spanish sentence practice for Chinese speakers: 673 sentences in 19 topics, written in Spanish with Latin American Spanish as the main form (forms from Spain are accepted too), and flash cards with 10,500 common words.</p>' +
-        (WEB ? '<div class="r-label">Sentence recordings</div><p class="credits">' + SAY_CREDIT + '</p>' : '') +
+        (WEB ? '<div class="r-label">Computer voice</div><p class="credits">' + SAY_CREDIT + '</p>' : '') +
         ('<div class="r-label">Word recordings</div><p class="credits">Native speakers on Lingua Libre (lingualibre.org), from Wikimedia Commons: ' + esc(FC.credits || 'see licenses/lingualibre.txt') +
         '. Licences CC BY-SA 4.0, CC BY 4.0 or CC0, as listed per file in ' + (WEB ? '<a href="licenses/lingualibre.txt" target="_blank" rel="noopener">licenses/lingualibre.txt</a>' : 'licenses/lingualibre.txt inside the app') + '. Silence trimmed, loudness evened, re-encoded.</p>') +
-        (WEB ? '<p class="credits">Words without a recording, and your own sentences, are read by the Spanish voice of this ' + DEVICE + '.</p>' : '') +
+        (WEB ? '<p class="credits">Cards you write yourself, and your own sentences, are read by the Spanish voice of this ' + DEVICE + '.</p>' : '') +
         '<div class="r-label">Dictionary</div><p class="credits">Word order, genders and the forms people use: doozan/spanish_data (CC BY-SA), from Wiktionary and the OpenSubtitles frequency list of hermitdave/FrequencyWords. Conjugation tables: made with verbecc (LGPL). Meanings in Chinese: written for Vamos.</p>' +
         '<div class="r-label">AI tutor</div><p class="credits">DeepSeek, online, with your own API key (optional).</p>' +
         '<div class="actions"><button class="btn" data-act="close-sheet">Done</button></div>', 'credits');

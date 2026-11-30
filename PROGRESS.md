@@ -2,7 +2,7 @@
 
 Notes for continuing this work later (for you or for Claude).
 
-## 1.3.5 (2026-11-30): 10,506 words in the dictionary – web app only
+## 1.3.6 (2026-11-30): 10,506 words in the dictionary, a recording for every word – web app only
 User: "I feel that the cards database is rather limited. can you extend it to cover a more considerable amount of words?
 basic words like sarten I couldn't find".
 - Why sartén was missing: 1.1 took the most common lemmas of the subtitle frequency list (rows up to about 6,200). Words of
@@ -31,9 +31,16 @@ basic words like sarten I couldn't find".
   mantén, sostén, contén, retén, entretén, intervén, convén, prevén, provén; prever: prevés, prevé, preví, previó).
 - app.js: `FC_EL` + alga, arca, aria, aura, asta (el alga); search: a word form that is the start of its own word keeps its
   label (detén showed detener without "imperative · tú", because detener starts with "deten"); counts and About: 10,500
-  words, credits mention Wiktionary; VERSION 1.3.5. sw.js VERSION by hand. README: 10,500 words, tools/.
+  words, credits mention Wiktionary; VERSION 1.3.6. sw.js VERSION by hand. README: 10,500 words, tools/.
 - dict.js 720 KB → 1.46 MB (loaded at the first search in Cards; precached by sw.js).
-- The new words have no recordings: they use the phone's voice (the silent switch mutes it). See "Open points".
+- Recordings for every word that has no native one (the 5,359 new words and 613 old ones, 5,972 in all), read by the Piper
+  voice of the sentences (es_MX "claude" high, length_scale 1.08): `tools/say_words.py VOICE.onnx` (piper-tts 1.8.0 in a
+  virtualenv, ffmpeg). Files `data/words/p<n>.m4a`, AAC 24 kbit/s 22.05 kHz mono (32 kbit/s would have been 27 MB instead
+  of 22 MB), silence trimmed to 60 ms before / 120 ms after, metadata stripped. words.js maps them as `"word": "p<n>"`
+  after the Lingua Libre numbers, so app.js plays them and "Offline recordings" downloads them with no code change
+  (about 53 MB in all now, was 31 MB). English loanwords are read from a Spanish respelling (RESPELL: jeans → yins,
+  wifi → uaifai, parking → párquin …). The Android app has no p<n>.ogg: it keeps using its voice for those words.
+  About: "Computer voice" credit covers these words; cards written by hand and own sentences still use the phone's voice.
 - Tests (Playwright, iPhone 14 Pro size): sartén / sarten / sartenes / 平底锅 / 洗碗机 / friego (fregar · present · yo) /
   péinate (peinar · imperative · tú + te) / detén / prevé / tengo / come / casa; entry sheets (la sartén · las sartenes,
   the tables of fregar); search offline with the service worker; every new row checked (Chinese meanings, a gender for
@@ -243,7 +250,7 @@ Main Spanish: Latin American, chosen by the user (Spain forms accepted, Spain vo
 - Juzi Online (not Frase): its `Sync.available()` only returns true for the ".ai" package, so Juzi Online shows no Drive
   backup file. Change it to `return true;` if wanted (as done here).
 - More recordings: the words added in 1.0 and any new words need another Lingua Libre download (the same browser route).
-- 1.3.5's 5,359 new words have no recordings. Either Piper recordings (like the sentences of 1.3.2: es_MX "claude", about
-  3 KB a word) or another Lingua Libre download. data/words.js and the "Offline recordings" list would grow with them.
+- Words added later get their Piper recording with `tools/say_words.py` (only the missing ones are made). Native
+  recordings could replace Piper ones one day (another Lingua Libre download, through the user's browser).
 - Android project: copy web/data/dict.js from this repo (or bring tools/words/*.txt into dict/es_zh.txt, whose format
   differs), and the FC_EL / search change of app.js.

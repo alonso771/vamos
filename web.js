@@ -1,8 +1,9 @@
 /* Vamos web app (iPhone: Safari → Add to Home Screen; works in other browsers too). Loaded before app.js.
    It does here what the Android shell does in the Android app:
    - recordings (1.3.2), heard in silent mode too: words from Lingua Libre (data/words/<n>.m4a, AAC, as Safari cannot play
-     the Ogg files of the Android app) and the sentences of the app (data/say/<id>.m4a, made with Piper); the phone's voice
-     reads the rest (your own sentences) and is muted by the silent switch;
+     the Ogg files of the Android app), the other words (1.3.6: data/words/p<n>.m4a) and the sentences of the app
+     (data/say/<id>.m4a), both made with Piper; the phone's voice reads the rest (your own sentences and cards) and is muted
+     by the silent switch;
    - the keyboard: the iPhone keeps the page as tall as the screen when the keyboard opens, so the app is fitted to the
      visible part (visualViewport) and the Check button stays above the keyboard;
    - offline: sw.js keeps all files, the app opens without internet (DeepSeek needs internet, of course);
@@ -12,7 +13,7 @@
   'use strict';
   window.AUDIO_EXT = 'm4a';
   window.SAY_AUDIO = { dir: 'data/say/', ext: 'm4a',
-    credit: 'The sentences of the app are read by a computer voice: Piper (open source, MIT), voice “claude” es_MX, high quality (dataset HirCoir/Piper-TTS-Spanish, Apache 2.0). Your own sentences are read by the Spanish voice of this device.' };
+    credit: 'The sentences of the app, and the words that have no recording of a native speaker, are read by a computer voice: Piper (open source, MIT), voice “claude” es_MX, high quality (dataset HirCoir/Piper-TTS-Spanish, Apache 2.0). Your own sentences are read by the Spanish voice of this device.' };
   var de = document.documentElement, UA = navigator.userAgent || '';
   var IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var STANDALONE = navigator.standalone === true || !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches));
