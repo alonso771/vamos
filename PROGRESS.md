@@ -2,6 +2,24 @@
 
 Notes for continuing this work later (for you or for Claude).
 
+## 1.3.7 (2026-12-02): tapped words looked up in their sentence, Spanish dictation – web app only
+User: "some words lead to the wrong meaning. e.g., "quiero que te sientes" lead to sentir instead of sentarse … also, when
+dictating (keyboard) please choose automatically the spanish language".
+- Cause: a tapped word was looked up on its own, accents ignored, first dictionary row first (sientes = sentir present or
+  sentar subjunctive; esta → estar; sé → se; molestó → molesto; cambió → cambio; se sienta → sentir; fui → ser …).
+- app.js `fcReadings(e, word)`: every way a word is a form of an entry, forms with the same accents first (fcFormNote uses
+  it, so molestó says "preterite", not "present · yo"). `fcLookupIn(text, n, sid)`: the entries of word n of a sentence,
+  ranked by the sentence: same accents, the headword itself (closed words strongly), after an article/determiner a noun,
+  after me/te/se/nos/os/le/les/lo, no, que or a subject pronoun a verb form, subjunctive only after que/ojalá/no,
+  participle only after haber, tú/vosotros imperative at the start of a clause, a verb before an infinitive (olvido apagar),
+  fui a → ir, sus/tus/mis → su/tu/mi. `LOOKUP_FIX` = the built-in sentences the rules still get wrong (vino, sé, traje,
+  media). wordsHTML(text, sid) gives each word data-n/data-s; the sheet's "→ sentar · present subjunctive · tú" is the
+  reading that fits. All 1,162 ambiguous words of the 673 sentences checked by hand (Playwright list).
+- Dictation: the iPhone keyboard's microphone uses the keyboard's language and a web page cannot set it (lang="es" on the
+  field is ignored). The answer field has its own microphone now (end of the accent row, `#mic`, `dictStart`):
+  webkitSpeechRecognition in es-MX (es-ES with the Spain voice), interim results, added after what is written. Shown only
+  where the browser has speech recognition; needs Siri & Dictation on. Not yet tried on the iPhone itself.
+- VERSION 1.3.7; sw.js VERSION by hand.
 ## 1.3.6 (2026-11-30): 10,506 words in the dictionary, a recording for every word – web app only
 User: "I feel that the cards database is rather limited. can you extend it to cover a more considerable amount of words?
 basic words like sarten I couldn't find".

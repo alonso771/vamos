@@ -14,7 +14,7 @@
   var INTERVALS = [1, 5, 10, 15, 20, 30, 60, 90];      // "show again in N days" choices
   var FC_INTERVALS = [1, 2, 4, 8, 16, 32, 64, 96];     // the same for flash cards (1.3.4)
   var SESSION_SIZE = 10;
-  var VERSION = '1.3.6';
+  var VERSION = '1.3.7';
   /* 1.3.5: the motion of the app (cards, sheets, screens); off when the phone asks for less motion (Settings → Accessibility → Motion) */
   var MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var KEY = 'frase-state-v1';
@@ -44,7 +44,7 @@
   var LOGO = '<svg viewBox="33 13.5 54 78" aria-hidden="true"><path d="M68 80 C 82 79 86 66 81 57 C 79 53 75 54 76.5 57.5 C 79.5 64 77.5 72 67 74 Z" fill="#FFF4E6"/> <path d="M54 50 C 42 50 37.5 62 38.5 73 C 39.5 83 45.5 87 54 87 C 62.5 87 68.5 83 69.5 73 C 70.5 62 66 50 54 50 Z" fill="#FFF4E6"/> <ellipse cx="54" cy="71" rx="8" ry="11" fill="#FFE3C6"/> <path d="M41 74 H 52.5 V 86 Q 52.5 90 48.5 90 H 38 Q 35 90 35 87.3 Q 35 84.8 38 84.5 L 41 84 Z" fill="#5B3220"/> <path d="M67 74 H 55.5 V 86 Q 55.5 90 59.5 90 H 70 Q 73 90 73 87.3 Q 73 84.8 70 84.5 L 67 84 Z" fill="#5B3220"/> <rect x="39.5" y="70.5" width="14.5" height="6" rx="2.2" fill="#9A5C36"/> <rect x="54" y="70.5" width="14.5" height="6" rx="2.2" fill="#9A5C36"/> <path d="M35.1 88 Q 36 90 38 90 H 48.5 Q 51.5 90 52.3 88 Z" fill="#3A1E12"/> <path d="M72.9 88 Q 72 90 70 90 H 59.5 Q 56.5 90 55.7 88 Z" fill="#3A1E12"/> <path d="M40.8 37 L 42.2 21.5 L 51.5 28.5 Z" fill="#FFF4E6"/> <path d="M67.2 37 L 65.8 21.5 L 56.5 28.5 Z" fill="#FFF4E6"/> <circle cx="54" cy="40" r="14.5" fill="#FFF4E6"/> <path d="M43.4 31.5 L 44.1 25 L 48.7 28.6 Z" fill="#FFB1A3"/> <path d="M64.6 31.5 L 63.9 25 L 59.3 28.6 Z" fill="#FFB1A3"/> <ellipse cx="45.6" cy="45.2" rx="2.6" ry="1.6" fill="#FFC2B5" opacity="0.8"/> <ellipse cx="62.4" cy="45.2" rx="2.6" ry="1.6" fill="#FFC2B5" opacity="0.8"/> <ellipse cx="48.6" cy="40.2" rx="2.3" ry="3" fill="#2A1F3D"/> <ellipse cx="59.4" cy="40.2" rx="2.3" ry="3" fill="#2A1F3D"/> <circle cx="49.4" cy="39.1" r="0.85" fill="#fff"/> <circle cx="60.2" cy="39.1" r="0.85" fill="#fff"/> <path d="M52.6 44.6 H 55.4 L 54 46.1 Z" fill="#E9787A"/> <path d="M54 46.1 Q 53 47.9 51.6 47.2 M 54 46.1 Q 55 47.9 56.4 47.2" fill="none" stroke="#7A4A40" stroke-width="0.75" stroke-linecap="round"/> <path d="M46 46.6 L 39 45.4 M 46 47.8 L 39.4 48.8 M 62 46.6 L 69 45.4 M 62 47.8 L 68.6 48.8" stroke="#C7A08F" stroke-width="0.6" stroke-linecap="round"/> <path d="M60 21 C 64 16.5 70 15.2 76.5 18.5 C 72 18.6 68.8 20.4 66.3 22.8 C 64.4 24.6 61.4 24.2 60 21 Z" fill="#FFD36E"/> <path d="M62 21.6 C 65.5 18.6 70 17.4 75 18.3" fill="none" stroke="#D99A2B" stroke-width="0.7" stroke-linecap="round"/> <path d="M46.5 26.5 Q 46.5 15.5 54 15.5 Q 61.5 15.5 61.5 25 Q 54 23 46.5 26.5 Z" fill="#4A2A86"/> <path d="M46.9 24.2 Q 54 21 61.3 22.8 L 61.4 25 Q 54 23 46.6 26.4 Z" fill="#F2B53A"/> <path d="M42.5 27.5 Q 54 22.5 65.5 27.5 Q 66 29.5 63.5 29.5 Q 54 26 44.5 29.5 Q 42 29.5 42.5 27.5 Z" fill="#3B2070"/></svg>';
   var STAR = '<path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/>';
   var IC = {
-    close: ic('<path d="M5 5l14 14M19 5L5 19"/>'), check: ic('<path d="M20 6L9 17l-5-5"/>'), star: ic(STAR), starFill: ic(STAR, true),
+    close: ic('<path d="M5 5l14 14M19 5L5 19"/>'), mic: ic('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>'), check: ic('<path d="M20 6L9 17l-5-5"/>'), star: ic(STAR), starFill: ic(STAR, true),
     chev: ic('<path d="M6 9l6 6 6-6"/>'), search: ic('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
     book: ic('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'),
     dumbbell: ic('<rect x="1.5" y="9" width="3" height="6" rx="1"/><rect x="5" y="5.5" width="3.4" height="13" rx="1.2"/><rect x="15.6" y="5.5" width="3.4" height="13" rx="1.2"/><rect x="19.5" y="9" width="3" height="6" rx="1"/><rect x="8" y="10.8" width="8" height="2.4"/>', true),
@@ -334,6 +334,7 @@
   /* 1.3.5: a new screen (another tab, a session, a summary) comes in with a short motion; ENTER is true while it is drawn */
   var lastView = '', ENTER = false;
   function render() {
+    dictStop();
     var app = $('#app'), keep = $('#scroll') ? $('#scroll').scrollTop : 0, sameTab = app.dataset.tab === ui.tab;
     var key = ui.view === 'tabs' ? 'tabs:' + ui.tab : ui.view;
     ENTER = MOTION && !!lastView && key !== lastView; lastView = key;
@@ -490,7 +491,7 @@
       '<div class="bar"><i style="width:' + from + '%" data-w="' + pct + '"></i></div><span class="count">' + (sess.i + 1) + '/' + sess.items.length + '</span></div>' +
       '<div class="s-body"><h1>Translate this sentence into Spanish</h1><p class="s-q' + (next ? ' q-in' : '') + '" lang="zh-CN">' + esc(s.zh) + '</p>' +
       '<textarea id="answer" lang="es" rows="2" placeholder="Type in Spanish" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea>' +
-      accentBar('acc-bar', 'answer') +
+      accentBar('acc-bar', 'answer', true) +
       '<div class="hint" id="hint"></div></div>' +
       '<div class="s-foot" id="foot"><button class="link" data-act="giveup">I don\'t know</button><button class="btn-check" id="check" data-act="check" disabled>CHECK</button></div>' +
       '<div class="result" id="result"></div></div>';
@@ -512,6 +513,7 @@
   function doCheck(giveUp) {
     var sess = ui.sess, ta = $('#answer');
     if (!sess || sess.phase !== 'input' || !ta) return;
+    dictStop();
     if (!giveUp && !ta.value.trim()) return;
     ta.blur();                                    // commits any pending composition and hides the keyboard
     setTimeout(function () {
@@ -555,7 +557,7 @@
       h += '<div class="r-label">Your answer</div><div class="r-yours" lang="es">' + esc(res.user) + '</div>' +
         '<div class="r-label">With the right accents</div><div class="r-close" lang="es">' + accentHTML(res.accentMarks) + '</div>' + (res.match !== s.es ? '<div class="r-label">Model answer</div>' : '');
     } else if (res.match !== s.es) h += '<div class="r-label">Your answer</div><div class="r-yours" lang="es">' + esc(res.user) + '</div><div class="r-label">Model answer</div>';
-    if (!(res.accent && !res.overridden && sess.ok && res.match === s.es)) h += '<div class="r-es-row"><div class="r-es" lang="es">' + wordsHTML(s.es) + '</div>' + sayBtn(s.es) + '</div>' + lookupHint();
+    if (!(res.accent && !res.overridden && sess.ok && res.match === s.es)) h += '<div class="r-es-row"><div class="r-es" lang="es">' + wordsHTML(s.es, s.id) + '</div>' + sayBtn(s.es) + '</div>' + lookupHint();
     else h += '<div class="r-es-row r-es-say">' + sayBtn(s.es) + '<span>Listen</span></div>';
     if (res.overridden) h += '<div class="r-note">' + (sess.addedAlt ? 'Your answer is now an accepted answer for this sentence. Check it below — you can edit or remove it.' : 'Counted as correct this time.') + '</div>';
     h += altListHTML(s, res, sess.ok);
@@ -1014,20 +1016,95 @@
     if (!out.length && /^[a-z]+$/.test(key)) fcStrip(key).some(function (x) { (FC.enc[x.k] || []).forEach(function (y) { if (fcEncOk(y, x.cl)) add(y.e); }); return out.length > 0; });
     return out;
   }
-  /* "tengo" in tener -> "present · yo" (verbs only) */
-  function fcFormNote(e, word) {
-    var key = fcKey(word); if (!key || key === e.key) return '';
+  /* how a word is a form of an entry (1.3.7): [{ ex: written with the same accents, lem: the headword itself, t: tense, p: person,
+     imp: imperative person, ger, par, enc: with pronouns attached, fm: a listed form (plural, feminine …) }].
+     Forms written with the same accents come first: molestó is molestar (preterite), not molesto. */
+  function fcReadings(e, word) {
+    var low = String(word || '').toLowerCase().trim(), key = fcKey(low), out = [];
+    if (!key) return out;
+    function hit(f) { if (!f) return 0; f = f.toLowerCase(); return f === low ? 2 : fcKey(f) === key ? 1 : 0; }
+    function add(h, r) { if (h) { r.ex = h === 2; out.push(r); } }
+    add(hit(e.w), { lem: 1 });
     var c = fcConj(e);
     if (c) {
-      for (var t = 0; t < c.t.length; t++) for (var p = 0; p < c.t[t].length; p++) if (c.t[t][p] && c.t[t][p].split(/[\s()]+/).map(fcKey).indexOf(key) >= 0) return FC_TENSES[t][0].toLowerCase() + ' · ' + FC_PERS[p];
-      for (p = 0; p < c.imp.length; p++) if (fcKey(c.imp[p]) === key) return 'imperative · ' + FC_IMP[p];
-      if (fcKey(c.ger) === key) return 'gerund';
-      if (fcKey(c.par) === key) return 'participle';
-      var hit = '', enc = fcEncForms(e);
-      fcStrip(key).some(function (x) { var f = enc.filter(function (y) { return y.k === x.k && fcEncOk(y, x.cl); })[0]; if (f) hit = f.l + ' + ' + x.cl.join(' + '); return !!hit; });
-      return hit;
+      c.t.forEach(function (row, t) { row.forEach(function (f, p) { var h = 0; String(f || '').split(/[\s()]+/).forEach(function (x) { h = Math.max(h, hit(x)); }); add(h, { t: t, p: p }); }); });
+      c.imp.forEach(function (f, p) { add(hit(f), { imp: 1, p: p }); });
+      add(hit(c.ger), { ger: 1 }); add(hit(c.par), { par: 1 });
+      if (!out.length) fcStrip(key).some(function (x) {
+        var f = fcEncForms(e).filter(function (y) { return y.k === x.k && fcEncOk(y, x.cl); })[0];
+        if (f) out.push({ ex: true, enc: f.l + ' + ' + x.cl.join(' + '), imp: f.p !== 'inf' && f.p !== 'ger' ? 1 : 0 });
+        return !!f;
+      });
     }
-    return e.fm.map(fcKey).indexOf(key) >= 0 ? 'form of ' + e.w : '';
+    e.fm.forEach(function (f) { add(hit(f), { fm: 1 }); });
+    return out.sort(function (a, b) { return (b.ex ? 1 : 0) - (a.ex ? 1 : 0); });
+  }
+  /* "tengo" in tener -> "present · yo" (verbs only); r: the reading to describe (else the best one) */
+  function fcFormNote(e, word, r) {
+    var key = fcKey(word); if (!key) return '';
+    r = r || fcReadings(e, word)[0];
+    if (!r || r.lem) return '';
+    if (r.enc) return r.enc;
+    if (r.t != null) return FC_TENSES[r.t][0].toLowerCase() + ' · ' + FC_PERS[r.p];
+    if (r.imp) return 'imperative · ' + FC_IMP[r.p];
+    if (r.ger) return 'gerund';
+    if (r.par) return 'participle';
+    return fcConj(e) ? '' : 'form of ' + e.w;
+  }
+
+  /* 1.3.7: a word tapped in a sentence -> its entries, the one that fits the sentence first.
+     "Es mejor que te sientes" is sentarse (que + subjunctive), "¿Te sientes cansado?" is sentir; "esta tarde" is este,
+     "la cuenta" a noun, "no pasa nada" a verb, "se sienta" sentarse, "molestó" molestar, "fui a" ir.
+     The words of the built-in sentences that these rules still get wrong are listed in LOOKUP_FIX. */
+  var LK_DET = dict(), LK_CLITIC = dict(), LK_PREP = dict(), LK_SUBJ = dict(), LK_HABER = dict();
+  'el la los las un una unos unas mi mis tu tus su sus nuestro nuestra nuestros nuestras vuestro vuestra vuestros vuestras este esta estos estas ese esa esos esas aquel aquella aquellos aquellas del al otro otra otros otras mucho mucha muchos muchas poco poca pocos pocas cada algún alguna algunos algunas ningún ninguna todo toda todos todas demasiado demasiada demasiados demasiadas tanto tanta tantos tantas cuánto cuánta cuántos cuántas varios varias'.split(' ').forEach(function (w) { LK_DET[w] = 1; });
+  'me te se nos os le les lo'.split(' ').forEach(function (w) { LK_CLITIC[w] = 1; });
+  'a de en con sin para por hacia desde hasta sobre entre según tras'.split(' ').forEach(function (w) { LK_PREP[w] = 1; });
+  'yo tú él ella usted nosotros nosotras vosotros vosotras ellos ellas ustedes'.split(' ').forEach(function (w) { LK_SUBJ[w] = 1; });
+  'he has ha hemos habéis han había habías habíamos habíais habían haya hayas hayamos hayáis hayan habré habrás habrá habría'.split(' ').forEach(function (w) { LK_HABER[w] = 1; });
+  var LOOKUP_FIX = {        // sentence id -> word as written (lower case) -> headword
+    'e17-06': { vino: 'venir' }, 'e11-12': { 'sé': 'saber' }, 'e17-07': { traje: 'traer' }, 'e03-12': { media: 'medio' }
+  };
+  var LK_PREFER = dict({ sus: 'su', tus: 'tu', mis: 'mi' });      // in any sentence
+  function lkTokens(text) {
+    var parts = String(text).split(/([A-Za-zÀ-ÖØ-öø-ÿ]+)/), out = [];
+    for (var i = 1; i < parts.length; i += 2) out.push({ w: parts[i].toLowerCase(), cut: i === 1 || /[,.;:¡!¿?()"«»—–]/.test(parts[i - 1]) });
+    return out;
+  }
+  function fcLookupIn(text, n, sid) {
+    var toks = lkTokens(text), tok = toks[n];
+    if (!tok) return [];
+    var list = fcLookup(tok.w); if (list.length < 2) return list;
+    var fix = sid && LOOKUP_FIX[sid] && LOOKUP_FIX[sid][tok.w];
+    var prev = tok.cut ? '' : (toks[n - 1] || {}).w || '', next = toks[n + 1] && !toks[n + 1].cut ? toks[n + 1].w : '';
+    var nextInf = /(ar|er|ir|ír)$/.test(next) && (FC.by[fcKey(next)] || []).some(function (e) { return e.w === next && fcKinds(e)[0] === 'v'; });
+    var subjOk = prev === 'no' || (LK_CLITIC[prev] && n > 1 && toks[n - 2].w === 'no');
+    for (var j = 0; j < n; j++) if (toks[j].w === 'que' || toks[j].w === 'ojalá') subjOk = true;
+    var scored = list.map(function (e, at) {
+      var kinds = fcKinds(e), closed = kinds.some(function (k) { return /^(prep|conj|art|det|pron|contr)$/.test(k); });
+      var best = -1e9, bestR = null;
+      fcReadings(e, tok.w).forEach(function (r) {
+        var s = r.ex ? 100 : 0, verb = r.t != null || r.imp || r.enc || (r.lem && kinds[0] === 'v') ? 1 : 0, finite = r.t != null || r.imp;
+        if (r.lem && !verb) s += closed ? 25 : 10;
+        if (r.fm) s += 5;
+        if (LK_DET[prev]) s += verb ? -30 : 30;
+        if (LK_CLITIC[prev]) s += finite ? 30 : -30;
+        if (LK_SUBJ[prev]) s += finite ? 15 : -5;
+        if (prev === 'no' || prev === 'que') s += finite ? 15 : 0;
+        if (nextInf) s += finite ? 15 : closed ? 0 : -10;                   // olvido apagar, sé cantar
+        if (LK_PREP[prev] && finite) s -= 15;
+        if (r.t === 5) s += subjOk ? 4 : -8;
+        if (r.par) s += LK_HABER[prev] ? 30 : -5;
+        if (r.imp) s += (r.p === 0 || r.p === 3) && (tok.cut || next === 'tú') && !nextInf ? 12 : -5;   // ven, sal (not creemos, podemos)
+        if (e.w === 'ir' && (next === 'a' || next === 'al')) s += 20;
+        if (LK_PREFER[tok.w] === e.w) s += 50;
+        if (s > best) { best = s; bestR = r; }
+      });
+      if (fix && e.w === fix) best += 1000;
+      return { e: e, s: best, at: at, r: bestR };
+    });
+    scored.sort(function (a, b) { return b.s - a.s || a.at - b.at; });
+    return scored.map(function (x) { x.e.lkr = x.r; return x.e; });
   }
   /* search: Spanish (the word, its forms, words starting with it) or Chinese (the meanings) */
   function fcSearch(q) {
@@ -1123,19 +1200,20 @@
     }).join('');
   }
   /* Spanish text with every word tappable (result panel, sentence details): opens the word in the dictionary */
-  function wordsHTML(text) {
+  function wordsHTML(text, sid) {          // sid: the sentence, so the word is looked up in its sentence (fcLookupIn)
     return String(text).split(/([A-Za-zÀ-ÖØ-öø-ÿ]+)/).map(function (t, i) {
-      return i % 2 ? '<span class="lw" data-act="lookup" data-w="' + esc(t) + '">' + esc(t) + '</span>' : esc(t);
+      return i % 2 ? '<span class="lw" data-act="lookup" data-w="' + esc(t) + '" data-n="' + ((i - 1) / 2) + '"' + (sid ? ' data-s="' + esc(sid) + '"' : '') + '>' + esc(t) + '</span>' : esc(t);
     }).join('');
   }
   function lookupHint() { var used = false; try { used = !!localStorage.getItem(LOOKUP_KEY); } catch (e) { } return used ? '' : '<div class="lw-hint">Tap a word to see what it means</div>'; }
-  function lookupWord(w) {
+  function lookupWord(w, sid, n) {
     try { localStorage.setItem(LOOKUP_KEY, '1'); } catch (e) { }
     var hint = $('.lw-hint'); if (hint) hint.remove();
     fcLoad(function () {
-      var r = fcLookup(w);
+      var s = sid && byId[sid], t = s && lkTokens(s.es)[n], inS = !!t && t.w === String(w).toLowerCase();
+      var r = inS ? fcLookupIn(s.es, n, sid) : fcLookup(w);
       if (!r.length) return toast('“' + w + '” is not in the dictionary.');
-      fcEntrySheet(r[0].i, r.slice(1), w);
+      fcEntrySheet(r[0].i, r.slice(1), w, inS ? r[0].lkr : null);
     });
   }
 
@@ -1267,9 +1345,9 @@
     return '<div class="fc-head"><div class="fc-head-main">' + (pos ? '<div class="fc-pos">' + esc(pos) + '</div>' : '') + '<div class="fc-big" lang="es">' + esc(fcDisplay(o)) + '</div></div>' +
       '<div class="fc-head-btns">' + fcSayBtn(o.w, 'lg') + right + '</div></div>';
   }
-  function fcEntrySheet(i, others, via) {
+  function fcEntrySheet(i, others, via, r) {      // r: the reading of via that fits its sentence (fcLookupIn)
     var e = FC.db && FC.db[i]; if (!e) return;
-    var card = fcByKey(fcEntryKey(e)), on = !!card, note = via ? fcFormNote(e, via) : '';
+    var card = fcByKey(fcEntryKey(e)), on = !!card, note = via ? fcFormNote(e, via, r) : '';
     others = others || [];
     var h = (note ? '<div class="fc-via"><b lang="es">' + esc(via) + '</b> → <b lang="es">' + esc(e.w) + '</b> · ' + esc(note) + '</div>' : '') +
       fcHeadHTML(e, '<button class="star-btn lg' + (on ? ' on' : '') + '" data-act="fc-star" data-id="' + e.i + '" data-sheet="1" aria-label="Star">' + IC.star + '</button>') +
@@ -1278,7 +1356,7 @@
         return '<button class="fc-other" data-act="fc-open" data-id="' + x.i + '"><b lang="es">' + esc(fcDisplay(x)) + '</b><span lang="zh-CN">' + esc(x.m.slice(0, 2).join('；')) + '</span></button>';
       }).join('') : '') +
       '<p class="fc-tip">' + IC.starFill + ' The big star adds the word to your flash cards.' + (e.m.length > 1 ? ' The small stars choose single meanings: only those are practised and shown in your list.' : '') + '</p>';
-    ui.fcEntry = { i: i, others: others, via: via || '' };
+    ui.fcEntry = { i: i, others: others, via: via || '', r: r || null };
     if (ui.sheet === 'fc-entry' && $('.sheet')) { var sc = $('.sheet').scrollTop; $('.sheet').innerHTML = '<div class="grip"></div>' + h; $('.sheet').scrollTop = sc; }
     else openSheet(h, 'fc-entry');
   }
@@ -1455,7 +1533,7 @@
       var e = FC.db && FC.db[+el.dataset.id]; if (!e) return;
       var on = fcStarEntry(e, +el.dataset.s), k = fcByKey(fcEntryKey(e)), o = ui.fcEntry || {};
       if (on) FC.clearAfter = true;
-      fcEntrySheet(e.i, o.others, o.via);
+      fcEntrySheet(e.i, o.others, o.via, o.i === e.i ? o.r : null);
       if (ui.view === 'tabs' && ui.tab === 'cards') fcListRefresh();
       toast(on ? 'Starred: ' + e.w + ' – ' + e.m[+el.dataset.s] : k ? 'Meaning unstarred.' : 'Removed from your starred words.');
     },
@@ -1490,7 +1568,7 @@
     'fc-sess-star': function () { var s = FC.sess, k = fcCur(); if (!k) return; if (s.drop[k.id]) delete s.drop[k.id]; else s.drop[k.id] = 1; render(); },
     'fc-quit': fcHome,
     'fc-home': fcHome,
-    lookup: function (el) { lookupWord(el.dataset.w); }
+    lookup: function (el) { lookupWord(el.dataset.w, el.dataset.s, el.dataset.n == null ? -1 : +el.dataset.n); }
   };
   document.addEventListener('keydown', function (e) {       // desktop: Space/Enter = show, ← or 1 = forgot, → or 2 = remember, S = sound
     if (ui.view !== 'fc' || ui.sheet || !FC.sess || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -1642,7 +1720,42 @@
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
 
   /* the accent keys under a text field (á é í ó ú ü ñ ¿ ¡): insert where the cursor is, the keyboard stays open */
-  function accentBar(id, target) { return '<div class="acc-bar"' + (id ? ' id="' + id + '"' : '') + ' data-for="' + target + '">' + ACCENTS.map(function (a) { return '<button type="button" data-ins="' + a + '" tabindex="-1">' + a + '</button>'; }).join('') + '</div>'; }
+  function accentBar(id, target, mic) { return '<div class="acc-bar"' + (id ? ' id="' + id + '"' : '') + ' data-for="' + target + '">' + ACCENTS.map(function (a) { return '<button type="button" data-ins="' + a + '" tabindex="-1">' + a + '</button>'; }).join('') +
+    (mic && DICT_SR ? '<button type="button" class="mic" id="mic" data-act="dictate" tabindex="-1" aria-label="Speak in Spanish">' + IC.mic + '</button>' : '') + '</div>'; }
+
+  /* 1.3.7: dictation in Spanish. The keyboard's own microphone uses the language of the keyboard (a web page cannot choose it),
+     so the answer field has its own: speech recognition (Safari: Siri & Dictation) always in Spanish – Latin American, or
+     Spain when that voice is chosen in Preferences. What is heard is added to what is already written. */
+  var DICT_SR = window.SpeechRecognition || window.webkitSpeechRecognition, dictRec = null;
+  function dictStop() { if (dictRec) { var r = dictRec; dictRec = null; try { r.abort(); } catch (e) { } } var b = $('#mic'); if (b) b.classList.remove('on'); }
+  function dictStart() {
+    var ta = $('#answer'), btn = $('#mic');
+    if (dictRec) return dictStop();
+    if (!ta || ta.readOnly || !btn || !DICT_SR) return;
+    var rec, base = ta.value.replace(/\s+$/, ''), heard = false;
+    try { rec = new DICT_SR(); } catch (e) { return toast('Speech recognition is not available here.'); }
+    rec.lang = voicePref() === 'es-ES' ? 'es-ES' : 'es-MX';
+    rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onresult = function (e) {
+      if (dictRec !== rec || ta !== $('#answer') || ta.readOnly) return dictStop();
+      var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      t = t.trim(); if (!t) return;
+      heard = true;
+      if (!base) t = t.charAt(0).toUpperCase() + t.slice(1);
+      ta.value = (base ? base + ' ' : '') + t;
+      ta.dispatchEvent(new Event('input'));
+    };
+    rec.onerror = function (e) {
+      if (dictRec !== rec) return;
+      var c = e && e.error;
+      if (c === 'not-allowed' || c === 'service-not-allowed') toast(IOS ? 'Allow the microphone for Vamos, and turn on Siri & Dictation in Settings → Apple Intelligence & Siri.' : 'Allow the microphone to speak your answer.');
+      else if (c === 'no-speech') toast('Nothing heard – tap the microphone and speak in Spanish.');
+      else if (c !== 'aborted') toast('Speech recognition stopped (' + (c || 'error') + ').');
+    };
+    rec.onend = function () { if (dictRec === rec) { dictRec = null; btn.classList.remove('on'); if (heard) try { ta.focus(); } catch (e) { } } };
+    try { rec.start(); } catch (e) { return toast('Speech recognition could not start.'); }
+    dictRec = rec; btn.classList.add('on');
+  }
   function accentInsert(e) {
     var b = e.target.closest && e.target.closest('.acc-bar [data-ins]'); if (!b) return;
     var ta = document.getElementById(b.parentNode.dataset.for);
@@ -1664,7 +1777,7 @@
     else meta.push('not practiced yet');
     if (c.arch) meta.push('archived');
     openSheet('<div class="d-zh" lang="zh-CN">' + esc(s.zh) + '</div>' +
-      '<div class="d-es-row"><div class="d-es" lang="es">' + wordsHTML(s.es) + '</div>' + sayBtn(s.es) + '</div>' + lookupHint() +
+      '<div class="d-es-row"><div class="d-es" lang="es">' + wordsHTML(s.es, s.id) + '</div>' + sayBtn(s.es) + '</div>' + lookupHint() +
       (pats.length ? '<div class="d-alt"><div class="r-label">Also accepted</div>' + pats.map(function (a) { return '<div class="pat" lang="es">' + Check.render(a) + '</div>'; }).join('') +
         (pats.some(Check.isPattern) ? '<p class="pat-note">a / b = either word · (…) = may be left out</p>' : '') + '</div>' : '') +
       '<div class="d-alt">' + (userAlts(id).length ? '<div class="r-label">Accepted answers you added</div>' + userAlts(id).map(function (a, i) { return userAltHTML(id, a, i, 'detail'); }).join('') : '') +
@@ -2049,6 +2162,7 @@
   function refreshList() { var el = $('#lib-list'); if (el) el.innerHTML = libraryListHTML(); else render(); }
 
   var ACT = {
+    dictate: function () { dictStart(); },
     tab: function (el) { if (el.dataset.tab === 'cards' && ui.tab !== 'cards') FC.reveal = false; ui.tab = el.dataset.tab; ui.view = 'tabs'; render(); },
     start: function (el) { start(el.dataset.mode, el.dataset.topic); },
     home: function () { aiStop(); ui.view = 'tabs'; ui.tab = 'practice'; ui.sess = null; render(); syncPush(); },
@@ -2205,7 +2319,7 @@
   window.__app = { aiPrompt: aiPrompt, suggest: suggestInterval, current: function () { return ui.sess && cur(); }, aiFormat: aiFormat, state: function () { return state; },
     idle: function () { return ui.view === 'tabs' && !ui.sheet; }, backup: { status: bkStatus, print: bkPrint, set: bkSet }, voice: { best: bestVoice, name: voiceName, score: voiceScore },
     evaluate: function (id, text) { return Check.evaluate(text, effective(byId[id])); }, importSentences: importSentences, pickSession: pickSession, counts: counts, render: render, syncParse: syncParse,
-    fc: { load: fcLoad, size: function () { return FC.db ? FC.db.length : 0; }, search: fcSearch, lookup: fcLookup, start: fcStart, noun: fcNoun, adj: fcAdj, display: fcDisplay, formNote: fcFormNote, plural: fcPlural, examples: fcExamplesHTML },
+    fc: { load: fcLoad, size: function () { return FC.db ? FC.db.length : 0; }, search: fcSearch, lookup: fcLookup, lookupIn: fcLookupIn, start: fcStart, noun: fcNoun, adj: fcAdj, display: fcDisplay, formNote: fcFormNote, plural: fcPlural, examples: fcExamplesHTML },
     aiSheetIfOpen: function () { if (ui.sheet === 'ai') aiSheet(); } };
   draftRestore();
   render();

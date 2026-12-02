@@ -338,6 +338,11 @@ body[data-view="fc"], body[data-view="fcsum"] { background: var(--bg-session); }
   box-shadow: 0 2px 0 #19181f; }
 .acc-bar button:active { background: var(--purple); transform: translateY(2px); box-shadow: none; }
 .sheet .acc-bar { margin: 8px 0 0; }
+.acc-bar .mic { margin-left: auto; flex: 0 0 52px; max-width: 52px; color: var(--purple-l); }
+.acc-bar .mic svg { width: 22px; height: 22px; display: block; margin: 0 auto; }
+.acc-bar .mic.on { background: var(--red); color: #fff; animation: micPulse 1.2s ease-in-out infinite; }
+@keyframes micPulse { 50% { box-shadow: 0 0 0 6px rgba(255, 100, 100, .25); } }
+@media (prefers-reduced-motion: reduce) { .acc-bar .mic.on { animation: none; } }
 /* flash cards: forms, conjugation, examples */
 .fc-forms { font-size: 17px; line-height: 1.5; color: #e9e6f5; -webkit-user-select: text; user-select: text; }
 .fc-note { font-size: 16px; line-height: 1.45; color: #e9e6f5; -webkit-user-select: text; user-select: text; }
