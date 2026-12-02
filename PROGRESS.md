@@ -2,7 +2,7 @@
 
 Notes for continuing this work later (for you or for Claude).
 
-## 1.3.7 (2026-12-02): tapped words looked up in their sentence, Spanish dictation – web app only
+## 1.3.8 (2026-12-02): tapped words looked up in their sentence, Spanish dictation – web app only
 User: "some words lead to the wrong meaning. e.g., "quiero que te sientes" lead to sentir instead of sentarse … also, when
 dictating (keyboard) please choose automatically the spanish language".
 - Cause: a tapped word was looked up on its own, accents ignored, first dictionary row first (sientes = sentir present or
@@ -19,7 +19,20 @@ dictating (keyboard) please choose automatically the spanish language".
   field is ignored). The answer field has its own microphone now (end of the accent row, `#mic`, `dictStart`):
   webkitSpeechRecognition in es-MX (es-ES with the Spain voice), interim results, added after what is written. Shown only
   where the browser has speech recognition; needs Siri & Dictation on. Not yet tried on the iPhone itself.
-- VERSION 1.3.7; sw.js VERSION by hand.
+- VERSION 1.3.8 (main had a 1.3.7 of its own: 5 or 10 sentences); sw.js VERSION by hand.
+## 1.3.7 (2026-12-01): 5 or 10 sentences per session – web app only
+User: "can you change the sentences practice option? instead of 10, offer 5 or 10 sentences".
+- app.js: `SESSION_SIZES = [5, 10]`, `sessionSize()` = `state.size` (5 or 10), else `SESSION_SIZE` (10). Kept in the progress
+  like `state.fc.front` (backups carry it; `parseState` keeps only 5 or 10; an app without it ignores the field and uses 10).
+  `pickSession` uses it for every kind of session (Start, Review only, New only, Failed, Starred, a topic, Practice anyway).
+  Mixed sessions of 5: `Math.ceil(n / 2)` due sentences at least (3 due + 2 new), n / 2 = 2.5 would have made sessions of 4.
+  The backup reminder still counts 10 answers (`SESSION_SIZE`) before the first reminder.
+- Practice screen: the *Sentence practice* banner shows "中文 → Español" and, on its right, a 5 / 10 switch (`.size-pick` >
+  `.seg`, `data-act="size"`, role radiogroup) with "per session" under it (was "· 10 per session" in the small line).
+- VERSION 1.3.7 in app.js; sw.js VERSION by hand (sha1 of the files). README: a line about the switch.
+- Tests (Playwright, iPhone 14 Pro size, file://): default 10; tap 5 → saved in the progress, a mixed session has 5 (1/5);
+  kept after a reload; back to 10; dark and light theme.
+
 ## 1.3.6 (2026-11-30): 10,506 words in the dictionary, a recording for every word – web app only
 User: "I feel that the cards database is rather limited. can you extend it to cover a more considerable amount of words?
 basic words like sarten I couldn't find".

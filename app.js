@@ -13,8 +13,9 @@
   var BUILTIN = (window.SENTENCE_DATA && window.SENTENCE_DATA.sentences) || [];
   var INTERVALS = [1, 5, 10, 15, 20, 30, 60, 90];      // "show again in N days" choices
   var FC_INTERVALS = [1, 2, 4, 8, 16, 32, 64, 96];     // the same for flash cards (1.3.4)
-  var SESSION_SIZE = 10;
-  var VERSION = '1.3.7';
+  var SESSION_SIZE = 10;                               // sentences in a session unless the user picks 5 (state.size, 1.3.7)
+  var SESSION_SIZES = [5, 10];
+  var VERSION = '1.3.8';
   /* 1.3.5: the motion of the app (cards, sheets, screens); off when the phone asks for less motion (Settings → Accessibility → Motion) */
   var MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var KEY = 'frase-state-v1';
@@ -87,6 +88,7 @@
       b.fc = fcParse(s.fc);                                                   // starred flash cards
       if (s.streak) b.streak = { n: +s.streak.n || 0, last: s.streak.last == null ? null : +s.streak.last };
       if (s.totals) b.totals = { answered: +s.totals.answered || 0, correct: +s.totals.correct || 0, sessions: +s.totals.sessions || 0 };
+      if (SESSION_SIZES.indexOf(+s.size) >= 0) b.size = +s.size;               // sentences per session (1.3.7); none = SESSION_SIZE
       return b;
     } catch (e) { return null; }
   }
@@ -302,17 +304,18 @@
   /* ---------------- choosing the sentences of a session ---------------- */
   // mixed: random sentences that are due for review plus random new ones (about half / half)
   // review / new: only one kind.  free: any sentences of the pool (starred, a topic), due and new ones first
+  function sessionSize() { return SESSION_SIZES.indexOf(state.size) >= 0 ? state.size : SESSION_SIZE; }
   function pickSession(mode, pool) {
-    var avail = (pool || all).filter(function (s) { return !isArch(s); });
+    var avail = (pool || all).filter(function (s) { return !isArch(s); }), n = sessionSize();
     var due = shuffle(avail.filter(isDue)), fresh = shuffle(avail.filter(isNew)), pick;
-    if (mode === 'review') pick = due.slice(0, SESSION_SIZE);
-    else if (mode === 'new') pick = fresh.slice(0, SESSION_SIZE);
+    if (mode === 'review') pick = due.slice(0, n);
+    else if (mode === 'new') pick = fresh.slice(0, n);
     else if (mode === 'free') {
       var later = shuffle(avail.filter(function (s) { return !isNew(s) && !isDue(s); }));
-      pick = shuffle(due.concat(fresh)).concat(later).slice(0, SESSION_SIZE);
-    } else {
-      var nDue = Math.min(due.length, Math.max(SESSION_SIZE / 2, SESSION_SIZE - fresh.length));
-      pick = due.slice(0, nDue).concat(fresh.slice(0, SESSION_SIZE - nDue));
+      pick = shuffle(due.concat(fresh)).concat(later).slice(0, n);
+    } else {             // of 5: 3 due + 2 new
+      var nDue = Math.min(due.length, Math.max(Math.ceil(n / 2), n - fresh.length));
+      pick = due.slice(0, nDue).concat(fresh.slice(0, n - nDue));
     }
     return shuffle(pick);
   }
@@ -383,7 +386,7 @@
       '<button class="orb yellow' + (c.due ? '' : ' off') + '" style="left:160px;top:62px;width:92px;height:92px" data-act="start" data-mode="review" aria-label="Review only">' + IC.repeat + '</button>' +
       '<div class="orb-label right" style="left:222px;top:62px"><b>Review</b><span>' + c.due + ' due</span></div>' +
       '<div class="tiles" lang="zh-CN"><span>学</span><span>西</span><span>语</span></div>' +
-      '<div class="banner">Sentence practice<small><span lang="zh-CN">中文</span> → Español · ' + SESSION_SIZE + ' per session</small><div class="tag">' + c.ready + ' ready</div></div>' +
+      '<div class="banner">Sentence practice<small><span lang="zh-CN">中文</span> → Español</small>' + sizePickHTML() + '<div class="tag">' + c.ready + ' ready</div></div>' +
       '<div class="start-tag" style="left:198px;top:292px">START</div>' +
       '<button class="orb" style="left:198px;top:392px;width:124px;height:124px" data-act="start" data-mode="mixed" aria-label="Start practice">' + IC.cap + '</button>' +
       '<button class="orb' + (c.fresh ? '' : ' off') + '" style="left:100px;top:505px;width:92px;height:92px" data-act="start" data-mode="new" aria-label="New sentences only">' + IC.dumbbell + '</button>' +
@@ -392,6 +395,14 @@
       '<div class="stats"><div class="stat"><b>' + c.learned + '<small style="font-size:13px;color:var(--muted)"> / ' + c.total + '</small></b><span>practiced</span></div>' +
       '<div class="stat"><b>' + c.due + '</b><span>due for review</span></div>' +
       '<div class="stat"><b>' + (c.acc == null ? '–' : c.acc + '%') + '</b><span>correct</span></div></div>';
+  }
+
+  /* 1.3.7: how many sentences a session has, 5 or 10 (kept in the progress, like the side of a flash card shown first) */
+  function sizePickHTML() {
+    var n = sessionSize();
+    return '<div class="size-pick"><div class="seg" role="radiogroup" aria-label="Sentences per session">' + SESSION_SIZES.map(function (k) {
+      return '<button role="radio" aria-checked="' + (k === n) + '" class="' + (k === n ? 'on' : '') + '" data-act="size" data-n="' + k + '">' + k + '</button>';
+    }).join('') + '</div><span>per session</span></div>';
   }
 
   /* a sentence in a list: the Chinese, then (unless hidden) the Spanish answer */
@@ -2165,6 +2176,10 @@
     dictate: function () { dictStart(); },
     tab: function (el) { if (el.dataset.tab === 'cards' && ui.tab !== 'cards') FC.reveal = false; ui.tab = el.dataset.tab; ui.view = 'tabs'; render(); },
     start: function (el) { start(el.dataset.mode, el.dataset.topic); },
+    size: function (el) {
+      var n = +el.dataset.n; if (SESSION_SIZES.indexOf(n) < 0 || n === sessionSize()) return;
+      state.size = n; save(); render();
+    },
     home: function () { aiStop(); ui.view = 'tabs'; ui.tab = 'practice'; ui.sess = null; render(); syncPush(); },
     check: function () { doCheck(false); },
     giveup: function () { doCheck(true); },
